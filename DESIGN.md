@@ -15,6 +15,7 @@ colors:
   light:
     background: "#FFFFFF"      # 6 — base
     surface: "#F2F4F6"         # 3 — sub-background (also used instead of borders)
+    core: "#FCEBE8"            # accent tint, only behind the four core columns of the map
     on-surface: "#191F28"
     on-surface-muted: "#4E5968"
     on-surface-subtle: "#8B95A1"
@@ -24,6 +25,7 @@ colors:
     on-primary: "#191F28"
     background: "#1B1718"
     surface: "#262021"
+    core: "#351A19"
     on-surface: "#F2F4F6"
     on-surface-muted: "#B0B8C1"
     on-surface-subtle: "#7E8794"

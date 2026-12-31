@@ -25,3 +25,14 @@
 - 핵심 논문 기준에 고전 예외 추가. 추가한 달의 승격 제한은 갓 나온 논문을 거르기 위한 규칙이므로 검증된 고전에는 적용하지 않음
 - 핵심 경로를 VLA와 WAM의 기본 흐름으로 한정하고 quantization 5편을 제외(16편에서 11편). 핵심은 일반적인 VLA와 WAM 기준의 구분이며 중요도와는 무관
 - quantization, fault tolerance, safe control을 관심 트랙으로 지정. 매달 트랙별로 따로 검색하고 본문까지 확인하며 트랙마다 시작 논문을 안내
+- 최초 세팅 전체 재검토: 84편의 ID, 제목, 저자, 철회 여부를 arXiv 기록과 대조하고 제목 6건을 정정
+- 관심 트랙 설명을 본문의 실험 조건, 비교 대상, 한계에 맞춰 다시 작성. Right History는 offline 비교라는 조건을, WAM Beats VLA와 Robustness Study는 결과의 범위를 추가
+- Safe control 7편 추가: SafeVLA, Latent Safety Filter, Latent CBF, WMPSF, SLS², WAtcher, SafeVLA-Bench. 필터, 계획, 학습, 평가 tag로 구분
+- Quantization 3편 추가: LoopQ(closed-loop drift 분석), QCRL(실제 로봇 4,050회 비교), Bit-Flip Attack(quantize한 모델의 메모리 고장)
+- 이동: QAIL을 목록에만 표시. SQIL과 연구진이 같고 arXiv에 두 논문의 본문이 겹친다고 표시돼 있음
+- 처음 넣은 56편 가운데 53편의 저자를 논문 밖에서 확인. QuantWAMs, Right History, Detecting Is Not Choosing은 확인하지 못해 2027년 3월에 다시 확인
+- 보류: Where Low-Bit VLA Policies Fail(2612.35884). 본문을 열지 못했고 저자도 아직 확인하지 않음
+- 제외: LIBERO-Safety(2606.23686). 안전 평가 역할이 SafeVLA-Bench와 겹침
+- 제외: Barrier Enhanced Flow Matching(2607.29569). 생성 과정에서 안전을 지키는 역할이 Noise-Space Corrector와 겹치고 본문을 열지 못함
+- 검색 기록: CBF filter, safe RL, latent HJ reachability, MPC와 predictive filter, 안전 benchmark, quantization과 안전. quantization이 안전 보장에 주는 영향을 직접 다룬 논문은 찾지 못함
+- 지도의 열 순서를 기초/리뷰, VLA, World Model, WAM, 비교와 논쟁, Quantization, Fault tolerance, Safe control로 변경하고 핵심 주제 4개 열의 배경색을 구분. 설명 보기의 단계도 같은 순서로 정리

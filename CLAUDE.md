@@ -24,11 +24,11 @@
 - `papers`
   - `id`: arXiv ID, `name`: 카드용 짧은 이름, `title`: arXiv의 전체 제목
   - `code`: 단계-순번. 트랙은 W(World Model), Q(quantization), F(fault tolerance)를 사용. 새 논문은 해당 단계의 마지막 번호 다음을 사용하고, 기존 번호는 바꾸지 않음
-  - `lane`: `lanes`의 index, 목록에만 넣을 때는 -1
+  - `lane`: `lanes`의 index, 목록에만 넣을 때는 -1. 순서는 기초/리뷰, VLA, World Model, WAM, 비교와 논쟁, Quantization, Fault tolerance, Safe control. 앞의 `coreLanes`개(4개)가 핵심 주제이고 배경색이 다름
   - `core`: 핵심 경로 순서, 아니면 0. 1부터 연속이어야 함
-  - `tag`: Quantization lane은 VLA 또는 WAM, Fault tolerance lane은 감지, 고장, 복구 중 하나
+  - `tag`: Quantization lane은 VLA 또는 WAM, Fault tolerance lane은 감지, 고장, 복구 중 하나, Safe control lane은 필터, 계획, 학습, 평가 중 하나
   - `why`: 선정 이유. `CRITERIA.md` 2번의 값을 하나 이상 사용
-  - `authors`: 저자 검증 결과. `{"lead":"확인한 저자","affil":"소속","source":"논문 밖 출처 URL"}`. 처음 넣은 56편은 재검토 때 채움
+  - `authors`: 저자 검증 결과. `{"lead":"확인한 저자","affil":"소속","source":"논문 밖 출처 URL"}`. 비어 있으면 아직 확인하지 못한 논문이므로 분기 재검토 때 다시 찾음
   - `added`: 추가한 달(YYYY-MM). 이번 달 추가분에 NEW가 붙음
 - `edges`
   - `direct: true`: 뒤 논문이 앞 논문의 방법이나 모델을 직접 쓰거나 비교했다고 원문에서 확인한 경우만

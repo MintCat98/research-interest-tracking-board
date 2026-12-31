@@ -13,6 +13,7 @@ for (const p of D.papers) {
   if (!keys.has(p.code.split('-')[0])) err.push(`없는 단계: ${p.code}`);
   if (!(p.lane >= -1 && p.lane < D.lanes.length)) err.push(`없는 lane: ${p.id}`);
   if (p.lane >= 0 && !p.name) err.push(`카드 이름 없음: ${p.id}`);
+  if (D.lanes[p.lane] === 'Safe control' && !['필터', '계획', '학습', '평가'].includes(p.tag)) err.push(`Safe control tag 확인: ${p.id}`);
   if (!p.title || !p.note || !/^\d{4}-\d{2}$/.test(p.added)) err.push(`필드 누락: ${p.id}`);
   if (/[<>]/.test(p.title + p.name + p.note)) err.push(`HTML 문자 포함: ${p.id}`);
 }
@@ -28,6 +29,7 @@ for (const p of D.papers) {
   if (p.core && ['Q', 'F', '6'].includes(p.code.split('-')[0])) err.push(`관심 트랙은 핵심으로 올릴 수 없음: ${p.id}`);
   if (p.core && !classic && p.added === D.updated.slice(0, 7) && p.added !== D.baseline) err.push(`추가한 달에는 핵심으로 올릴 수 없음: ${p.id}`);
 }
+if (!(D.coreLanes > 0 && D.coreLanes <= D.lanes.length)) err.push('coreLanes 확인');
 const core = D.papers.filter(p => p.core).map(p => p.core).sort((a, b) => a - b);
 core.forEach((c, i) => { if (c !== i + 1) err.push(`핵심 순서가 연속이 아님: ${c}`); });
 const on = new Set(D.papers.filter(p => p.lane >= 0).map(p => p.id));
