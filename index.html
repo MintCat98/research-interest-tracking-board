@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VLA와 WAM 논문 지도</title>
+<title>VLA &amp; WAM 발전 흐름</title>
 <meta name="claude:search" content="Interactive paper map and reading roadmap for Vision-Language-Action models, World Action Models and their quantization, in Korean. Papers sit on a vertical timeline in six tracks with lineage arrows; each card links to arXiv, and a second view shows the core reading path. A second tab explains the papers stage by stage. Light and dark modes. Clean white, text-first look with borderless cards. Also a literature map, citation graph, study roadmap.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
@@ -22,8 +22,10 @@ p{margin:0;max-width:44em}a{color:inherit}.lead{font-size:17px;color:var(--mute)
 [hidden]{display:none!important}
 .tabs{display:flex;gap:24px}.tabs button{font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;height:52px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
 .tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
-header{padding-block:32px 8px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}header>div{flex:1 1 300px}
-#mode{flex:none;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-top:0}main{flex:1 0 auto;width:100%}
+header{background:var(--surface);padding-top:calc(28px + env(safe-area-inset-top));margin-bottom:16px}
+.top{padding-bottom:12px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}.top>div{flex:1 1 300px}
+#mode{flex:none;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
 .bar{position:sticky;top:0;z-index:9;background:var(--bg);padding-block:8px}
 .bar .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .seg{display:flex;gap:8px;flex:none}.seg button{font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
@@ -50,9 +52,9 @@ path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4
 .lg svg{flex:none;width:36px;height:10px}.lg b{color:var(--ink);font-size:13px;font-weight:600}.lg .new{color:var(--primary);font-weight:700}
 @media(max-width:700px){.bar{position:static}#info{flex-basis:100%;min-height:0}}
 </style>
-<header class="w"><div><h1>VLA와 WAM 논문, 순서대로 쉽게 읽어요</h1>
-<p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></div><button id="mode" type="button">라이트 모드로 보기</button></header>
-<div class="w"><div class="tabs" role="tablist" aria-label="보기 선택"><button id="t-map" role="tab" aria-controls="p-map">지도 보기</button><button id="t-papers" role="tab" aria-controls="p-papers">설명 보기</button></div></div>
+<header><div class="w top"><div><h1>VLA &amp; WAM 발전 흐름</h1>
+<p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></div><button id="mode" type="button">라이트 모드로 보기</button></div>
+<div class="w"><div class="tabs" role="tablist" aria-label="보기 선택"><button id="t-map" role="tab" aria-controls="p-map">지도 보기</button><button id="t-papers" role="tab" aria-controls="p-papers">설명 보기</button></div></div></header>
 <main>
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div class="bar"><div class="w"><div class="seg" role="group" aria-label="그래프 보기"><button id="m0" aria-pressed="true">기술 계보 보기</button><button id="m1" aria-pressed="false">핵심 경로 보기</button></div>
@@ -85,7 +87,7 @@ footer small{font-size:12px;line-height:1.5;color:var(--mute);flex-basis:100%}
 </style>
 <section class="w" id="p-papers" role="tabpanel" aria-labelledby="t-papers" style="padding-top:32px" hidden><h2>핵심 논문만 읽어도 흐름이 이어져요</h2><p class="lead">단계마다 질문에 답해 보고 다음으로 넘어가요.</p><div class="pick" id="pick" role="group" aria-label="단계 선택"></div><div id="stages"></div></section>
 </main>
-<footer><div class="w"><div><b>VLA와 WAM 논문 지도</b><br><span id="upd"></span>에 업데이트했어요</div><a href="https://github.com/MintCat98/VLA-and-WAM-trends" target="_blank" rel="noopener">GitHub에서 데이터 보기</a><small>논문을 고른 기준과 점선 관계는 편집자의 해석이에요. 설명은 대체로 초록을 보고 썼으니, 인용하기 전에 원문을 확인해요.</small></div></footer>
+<footer><div class="w"><div><b>VLA &amp; WAM 발전 흐름</b><br><span id="upd"></span>에 업데이트했어요</div><a href="https://github.com/MintCat98/VLA-and-WAM-trends" target="_blank" rel="noopener">GitHub에서 데이터 보기</a><small>논문을 고른 기준과 점선 관계는 편집자의 해석이에요. 설명은 대체로 초록을 보고 썼으니, 인용하기 전에 원문을 확인해요.</small></div></footer>
 <script src="data.js"></script>
 <script>{
 const D=globalThis.DATA,N=D.papers.map(p=>[p.id,p.name,p.code,p.lane,p.core,p.title,p.note,p.tag,p.added]),E=D.edges.map(e=>[e.from,e.to,e.rel,e.direct]);
