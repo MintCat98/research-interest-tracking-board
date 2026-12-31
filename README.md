@@ -51,9 +51,9 @@ action을 표현하는 방식이 token에서 연속값으로 넓어져요. actio
 
 환경을 예측하는 모델로 계획하고 학습하는 방법을 익혀요. 3단계 WAM을 읽기 전에 보면 좋아요. 미래를 pixel로 예측할 때와 latent로 예측할 때 무엇이 달라질까요?
 
-- `W-1` [World Models](https://arxiv.org/abs/1803.10122) (2018.03): 환경을 압축해서 예측하는 모델을 먼저 배우고, 그 모델이 만든 가상 환경에서 agent를 학습해요.
+- ⭐ `W-1` [World Models](https://arxiv.org/abs/1803.10122) (2018.03): 환경을 압축해서 예측하는 모델을 먼저 배우고, 그 모델이 만든 가상 환경에서 agent를 학습해요.
 - `W-2` [Learning Latent Dynamics for Planning from Pixels](https://arxiv.org/abs/1811.04551) (2018.11): pixel에서 latent dynamics를 배우고 latent 공간에서 online planning으로 action을 골라요.
-- `W-3` [Dream to Control: Learning Behaviors by Latent Imagination](https://arxiv.org/abs/1912.01603) (2019.12): world model이 상상한 latent 궤적 위에서 value의 gradient로 policy를 학습해요.
+- ⭐ `W-3` [Dream to Control: Learning Behaviors by Latent Imagination](https://arxiv.org/abs/1912.01603) (2019.12): world model이 상상한 latent 궤적 위에서 value의 gradient로 policy를 학습해요.
 - `W-4` [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) (2022.06): Dreamer를 실제 로봇 4대에 적용해 simulator 없이 online으로 학습해요.
 - `W-5` [Mastering Diverse Domains through World Models](https://arxiv.org/abs/2301.04104) (2023.01): 하나의 설정으로 150개가 넘는 task를 학습해요.
 - `W-6` [TD-MPC2: Scalable, Robust World Models for Continuous Control](https://arxiv.org/abs/2310.16828) (2023.10): decoder가 없는 latent world model 안에서 궤적을 최적화해요. MPC와 RL을 잇는 대표 방법이에요.
