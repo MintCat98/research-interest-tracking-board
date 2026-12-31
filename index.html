@@ -8,6 +8,7 @@
 /* accent를 바꾸려면 --primary와 --on-primary만 고쳐요 */
 :root{color-scheme:light dark;--primary:light-dark(#d01d11,#ff7a6e);--on-primary:light-dark(#fff,#191f28);--bg:light-dark(#fff,#1b1718);--surface:light-dark(#f2f4f6,#262021);--card:light-dark(#fff,#362e2f);--ink:light-dark(#191f28,#f2f4f6);--mute:light-dark(#4e5968,#b0b8c1);--line:light-dark(#8b95a1,#8d8587)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;padding-top:env(safe-area-inset-top)}
 .w{max-width:1240px;margin:auto;padding-left:max(16px,2.5vw,env(safe-area-inset-left));padding-right:max(16px,2.5vw,env(safe-area-inset-right))}
@@ -16,9 +17,10 @@ p{margin:0;max-width:44em}a{color:inherit}.lead{font-size:17px;color:var(--mute)
 :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .new{color:var(--primary);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script>try{const m=localStorage.getItem("mode");if(/^(light|dark)$/.test(m))document.documentElement.dataset.mode=m}catch{}</script></head><body>
 <style>
-header{padding-block:40px 16px}
+header{padding-block:40px 16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}header>div{flex:1 1 300px}
+#mode{flex:none;font:600 15px/1.2 inherit;font-family:inherit;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 .bar{position:sticky;top:0;z-index:9;background:var(--bg);padding-block:8px}
 .bar .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 .seg{display:flex;gap:8px;flex:none}.seg button{font:600 15px/1.2 inherit;font-family:inherit;height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
@@ -44,8 +46,8 @@ path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4
 .how{font-size:14px;color:var(--mute);padding-block:12px 56px;max-width:64em}
 @media(max-width:700px){.bar{position:static}#info{flex-basis:100%;min-height:0}}
 </style>
-<header class="w"><h1>VLA와 WAM 논문, 순서대로 쉽게 읽어요</h1>
-<p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></header>
+<header class="w"><div><h1>VLA와 WAM 논문, 순서대로 쉽게 읽어요</h1>
+<p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></div><button id="mode" type="button">라이트 모드로 보기</button></header>
 <main>
 <div class="bar"><div class="w"><div class="seg" role="group" aria-label="그래프 보기"><button id="m0" aria-pressed="true">기술 계보 보기</button><button id="m1" aria-pressed="false">핵심 경로 보기</button></div>
 <div id="info" aria-live="polite"></div></div></div>
@@ -117,5 +119,11 @@ function show(id){const n=M[id];
  for(const x of B.querySelectorAll('.n')){x.classList.toggle('on',on.has(x.dataset.i));x.classList.toggle('cur',x.dataset.i==id)}}
 for(const x of B.querySelectorAll('.n')){x.addEventListener('mouseenter',()=>show(x.dataset.i));x.addEventListener('focus',()=>show(x.dataset.i));x.addEventListener('mouseleave',base);x.addEventListener('blur',base)}
 [0,1].forEach(k=>$('m'+k).addEventListener('click',()=>{mode=k;[0,1].forEach(j=>$('m'+j).setAttribute('aria-pressed',j==k));draw();base()}));
+// 직접 고른 모드가 기기 설정과 같아지면 저장값을 지워 다시 기기 설정을 따라가요
+const rt=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),sys=()=>rt.dataset.theme||(mq.matches?'dark':'light'),cur=()=>rt.dataset.mode||sys();
+const label=()=>$('mode').textContent=cur()=='dark'?'라이트 모드로 보기':'다크 모드로 보기';
+$('mode').addEventListener('click',()=>{const m=cur()=='dark'?'light':'dark';if(m==sys())delete rt.dataset.mode;else rt.dataset.mode=m;
+ try{rt.dataset.mode?localStorage.setItem('mode',m):localStorage.removeItem('mode')}catch{}label()});
+mq.addEventListener('change',label);const mo=new MutationObserver(label);mo.observe(rt,{attributes:true,attributeFilter:['data-theme']});label();
 const ro=new ResizeObserver(draw);ro.observe(B);draw();base();document.fonts?.ready.then(draw);
 }</script></body></html>
