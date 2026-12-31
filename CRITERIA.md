@@ -6,7 +6,7 @@
 
 하나라도 충족하지 못하면 넣지 않는다.
 
-- arXiv 초록 페이지에서 ID, 제목, 제출일, 핵심 주장을 확인했다
+- arXiv 초록 페이지에서 ID, 제목, 제출일, 핵심 주장을 확인했다. arXiv에 없는 논문은 학회나 저널에 실렸고 DOI로 제목과 저자를 확인할 수 있을 때만 넣는다
 - 저자를 검증했다. 방법은 아래 "저자 검증"을 따른다
 - 아래 "주제별 범위"에 드는 내용을 직접 다룬다. 기초 도구는 지도 안의 논문이 실제로 쓰는 경우만 넣는다
 - 무엇을 바꿨고 무엇과 비교했는지 한 문장으로 쓸 수 있다
@@ -17,7 +17,7 @@
 | 주제 | 다루는 내용 |
 |---|---|
 | VLA와 WAM | VLA, WAM, WAM의 바탕이 되는 World Model, 비교 연구, 두 계열의 quantization, fault tolerance, safe control |
-| Quantization | PTQ, QAT, 1-bit, FP4 학습, diffusion, 평가와 scaling, World Model과 policy의 quantization, quantize한 network의 검증과 제어 |
+| Quantization | PTQ, QAT, 1-bit, FP4 학습, mixed-precision, diffusion, 평가와 scaling, World Model과 policy의 quantization, guarantee(출력 오차의 상한, 검증, 보장을 지키는 bit 배분, closed-loop 안전) |
 | MARL | value decomposition, policy gradient, self-play, benchmark, communication과 관측, partner 협력, World Model, LLM, 로봇, 안전 분야로 확장한 연구 |
 
 한 논문이 두 주제에 걸치면 양쪽에 넣을 수 있다. 이때 제목과 설명은 똑같이 쓴다.
@@ -77,7 +77,7 @@
 다음은 집중해서 추적하는 트랙이다. 핵심 경로와 별개로 매달 꼼꼼히 확인한다.
 
 - VLA와 WAM: quantization, fault tolerance, safe control
-- Quantization: World Model과 policy, 검증과 제어, FP4 학습
+- Quantization: guarantee, mixed-precision, World Model과 policy, FP4 학습. guarantee에는 quantization을 직접 다루지 않아도 오차 상한이나 closed-loop 보장의 바탕이 되는 논문을 넣을 수 있다
 - MARL: communication과 관측, partner 협력, 부분관측 benchmark, 확장 연구
 
 트랙마다 이렇게 확인한다.
@@ -99,7 +99,7 @@
 
 2026-12의 논문은 이 문서를 만들면서 함께 골랐다. 모든 논문의 ID, 제목, 저자 목록은 arXiv 기록과 대조했다.
 
-- 본문으로 확인한 범위: VLA와 WAM의 관심 트랙, Quantization의 World Model과 policy, 검증과 제어, 최근 FP4 논문, MARL의 최근 communication, partner, benchmark, 안전, 로봇 논문. QAIL, QuantVLA, VLAQuantBench, Efficient QNN Verification, AHT from Human Demos, MA-JEPA, CHORUS는 초록만 봤다
+- 본문으로 확인한 범위: VLA와 WAM의 관심 트랙, Quantization의 World Model과 policy, guarantee와 mixed-precision의 주요 논문, 최근 FP4 논문, MARL의 최근 communication, partner, benchmark, 안전, 로봇 논문. QAIL, QuantVLA, VLAQuantBench, Efficient QNN Verification, AHT from Human Demos, MA-JEPA, CHORUS, How Many Bits, NN Replacement Review는 초록만 봤다
 - 나머지 논문의 설명은 대부분 초록을 기준으로 썼다
 - 필수 조건대로라면 저자를 확인하지 못한 논문은 보류해야 하지만 최초 세팅에서는 넣고 `authors`를 비워 두었다. 2027년 3월에 다시 찾고, 그때도 확인하지 못한 최근 논문은 뺀다
 - 저자를 확인하지 못한 최근 논문: QuantWAMs(2607.28405), Right History(2611.37173), Detecting Is Not Choosing(2611.29553), Dithered World Models(2611.11780), FP4 and Rare Facts(2611.12832), SLIM(2605.21085)

@@ -12,7 +12,13 @@
 
 ### Quantization
 
-- 새 주제, 54편. PTQ, QAT와 1-bit, FP4 학습을 기본 흐름으로 두고 핵심 경로 11편을 지정
+- 검증과 제어 트랙을 Guarantee 트랙으로 넓히고 17편 추가. 출력 오차의 상한(bound), 검증, 보장을 지키는 bit 배분, closed-loop 제어로 구분
+- Mixed-precision 트랙(M) 추가, 20편. 이론, 민감도, 탐색, 형식으로 구분. Mix-QVLA는 VLA와 WAM 지도에도 있음
+- arXiv에 없는 논문 3편을 DOI로 추가: How Many Bits, Aster, Nexus. 오차 상한에서 bit 배분을 구하는 연구의 출발점이라 포함. 선정 기준과 검증 스크립트도 함께 수정
+- 보류: How Many Bits Keep a Neural Network Controller Safe?(Viren Singh, 2026). 코드만 공개됐고 논문과 저자 소속을 확인할 수 없음. Guarantee 트랙의 주제와 거의 같아 매달 다시 확인
+- 보류: Bookkeeping for Bad Angels(Teuber, Lohar, Beckert). Finite-Precision Safe Control의 후속 연구로 심사 중이며 원문이 아직 공개되지 않음
+- 제외: MXSens(2607.17733), FAMPWQ(2608.24945), NSDS(2603.17354), Cross-Layer Refinement(2609.25916). LLM의 민감도 기반 배분이라는 역할이 SliM-LLM, MixQuant와 겹침
+- 처음에 54편으로 만듦. PTQ, QAT와 1-bit, FP4 학습을 기본 흐름으로 두고 핵심 경로 11편을 지정
 - 관심 트랙 두 개를 둠. World Model과 policy는 quantize한 모델로 계획할 때를, 검증과 제어는 quantization 오차가 있을 때의 보장을 다룸
 - GPTQ, SVDQuant, BitVLA, VLAQuantBench, Q-WAM은 VLA와 WAM 지도에도 있음
 - 정정: 앞서 quantization이 안전 보장에 주는 영향을 직접 다룬 논문을 찾지 못했다고 적었으나 검색 범위를 넓혀 관련 논문을 찾음. Finite-Precision Safe Control은 유한 정밀도 오차가 있는 신경망 제어기의 안전을, MonDEQ Certificate는 weight quantization 뒤의 수렴을 보장함. quantize한 VLA나 WAM의 closed-loop 안전을 증명한 논문은 이번에도 찾지 못함

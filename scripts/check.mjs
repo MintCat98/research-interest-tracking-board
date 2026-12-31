@@ -14,7 +14,7 @@ const err = [], ids = new Set(), codes = new Set(), keys = new Set(D.stages.map(
 for (const k of ['key', 'name', 'heading', 'pathNote', 'codeNote', 'source', 'noCore', 'tags']) if (!D[k]) err.push(`필드 누락: ${k}`);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(D.updated)) err.push('updated 형식 오류');
 for (const p of D.papers) {
-  if (!/^\d{4}\.\d{5}$/.test(p.id)) err.push(`arXiv ID 형식 오류: ${p.id}`);
+  if (p.url ? !/^\d{4}-[a-z0-9]+$/.test(p.id) || !/^https:\/\/doi\.org\//.test(p.url) : !/^\d{4}\.\d{5}$/.test(p.id)) err.push(`ID나 url 형식 오류: ${p.id}`);
   if (ids.has(p.id)) err.push(`ID 중복: ${p.id}`); ids.add(p.id);
   if (codes.has(p.code)) err.push(`번호 중복: ${p.code}`); codes.add(p.code);
   if (!keys.has(p.code.split('-')[0])) err.push(`없는 단계: ${p.code}`);
@@ -53,7 +53,7 @@ fs.mkdirSync(new URL('papers/', root), { recursive: true });
 for (const D of ctx.TOPICS) {
   const list = D.stages.map(s => `## ${/\d/.test(s.key) ? s.key + '단계. ' : ''}${s.title}\n\n${s.note}${s.q ? ` ${s.q}` : ''}\n\n` +
     D.papers.filter(p => p.code.split('-')[0] === s.key).map(p =>
-      `- ${p.core ? '⭐ ' : ''}\`${p.code}\` [${p.title}](https://arxiv.org/abs/${p.id}) (20${p.id.slice(0, 2)}.${p.id.slice(2, 4)}): ${p.note}`).join('\n')).join('\n\n');
+      `- ${p.core ? '⭐ ' : ''}\`${p.code}\` [${p.title}](${p.url || `https://arxiv.org/abs/${p.id}`}) (20${p.id.slice(0, 2)}.${p.id.slice(2, 4)}): ${p.note}`).join('\n')).join('\n\n');
   fs.writeFileSync(new URL(`papers/${D.key}.md`, root), `# ${D.heading}\n\n마지막 업데이트: ${D.updated}, 논문 ${D.papers.length}편 (⭐는 핵심 학습 경로)\n\n${list}\n`);
 }
 const f = new URL('README.md', root), md = fs.readFileSync(f, 'utf8');

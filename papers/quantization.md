@@ -1,6 +1,6 @@
 # Quantization 발전 흐름
 
-마지막 업데이트: 2026-12-31, 논문 54편 (⭐는 핵심 학습 경로)
+마지막 업데이트: 2026-12-31, 논문 91편 (⭐는 핵심 학습 경로)
 
 ## 0단계. 지도 그리기
 
@@ -56,6 +56,31 @@
 - `3-7` [What Matters for NVFP4 Training? A Comparative Study of Low-Precision Pretraining Recipes](https://arxiv.org/abs/2610.24343) (2026.10): NVFP4 학습 recipe를 1T token까지 비교해요. 8B 모델에서 모든 layer를 quantize하면 발산해서 마지막 15%는 BF16으로 남겨요.
 - `3-8` [What the Loss Curve Misses: FP4 Pretraining Slows the Acquisition of Rare Facts](https://arxiv.org/abs/2611.12832) (2026.11): loss가 비슷해도 NVFP4는 드문 사실을 외우는 데 1.3~1.5배 더 많은 노출이 필요해요. 100M 이하 모델과 emulation으로 확인했어요.
 
+## Mixed-precision 트랙
+
+layer마다 다른 bit를 줘요. SQNR Bit Allocation, HAWQ, Q-Palette, Layerwise Error Attribution 순서로 시작해요. 어느 layer가 민감한지 실험 없이 계산할 수 있을까요?
+
+- `M-1` [Fixed Point Quantization of Deep Convolutional Networks](https://arxiv.org/abs/1511.06393) (2015.11): layer마다 신호 대 quantization 잡음비(SQNR)를 맞춰 bit를 나눠요. 같은 bit를 쓸 때보다 모델 크기가 20% 넘게 줄어요.
+- `M-2` [Mixed Precision Training](https://arxiv.org/abs/1710.03740) (2017.10): FP16으로 계산하고 FP32 weight에 update를 쌓아요. 작은 gradient가 사라지지 않게 loss scaling을 써요.
+- `M-3` [Adaptive Quantization for Deep Neural Network](https://arxiv.org/abs/1712.01048) (2017.12): layer별 quantization 오차가 정확도에 주는 영향을 식으로 재고 최적 bit를 정해요.
+- `M-4` [HAQ: Hardware-Aware Automated Quantization with Mixed Precision](https://arxiv.org/abs/1811.08886) (2018.11): hardware의 latency와 energy를 직접 받아 RL로 layer별 bit를 찾아요.
+- `M-5` [Mixed Precision Quantization of ConvNets via Differentiable Neural Architecture Search](https://arxiv.org/abs/1812.00090) (2018.12): bit 선택을 gradient로 푸는 architecture search 문제로 바꿔요.
+- `M-6` [HAWQ: Hessian AWare Quantization of Neural Networks with Mixed-Precision](https://arxiv.org/abs/1905.03696) (2019.05): Hessian의 가장 큰 고유값이 큰 layer에 bit를 더 줘요.
+- `M-7` [Mixed Precision DNNs: All you need is a good parametrization](https://arxiv.org/abs/1905.11452) (2019.05): step size와 dynamic range를 학습하면 bit 수가 따라 정해져요. bit 수를 직접 학습하는 것보다 안정적이에요.
+- `M-8` [HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks](https://arxiv.org/abs/1911.03852) (2019.11): Hessian 고유값의 평균이 더 나은 민감도 지표임을 보이고 bit를 자동으로 골라요.
+- `M-9` [HAWQV3: Dyadic Neural Network Quantization](https://arxiv.org/abs/2011.10680) (2020.11): 정수 연산만 쓰면서 latency 같은 제약 안에서 INT4와 INT8을 섞어요.
+- `M-10` [OMPQ: Orthogonal Mixed Precision Quantization](https://arxiv.org/abs/2109.07865) (2021.09): network의 직교성을 대리 지표로 써서 반복 탐색 없이 linear programming으로 bit를 정해요.
+- `M-11` [Mixed-Precision Quantization for Deep Vision Models with Integer Quadratic Programming](https://arxiv.org/abs/2307.05657) (2023.07): layer끼리 오차가 서로 영향을 주는 것까지 재서 bit를 나눠요.
+- `M-12` [SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models](https://arxiv.org/abs/2405.14917) (2024.05): LLM에서 중요한 weight가 모인 group에 bit를 더 줘요.
+- `M-13` [Radio: Rate-Distortion Optimization for Large Language Model Compression](https://arxiv.org/abs/2505.03031) (2025.05): LLM quantization을 rate-distortion 최적화로 풀어요. 원하는 모델 크기나 정확도에 맞출 수 있어요.
+- `M-14` [Q-Palette: Fractional-Bit Quantizers Toward Optimal Bit Allocation for Efficient LLM Deployment](https://arxiv.org/abs/2509.20214) (2025.09): weight가 Gaussian에 가깝다고 보고 최적 bit 배분을 닫힌 식으로 구해요. 소수점 bit를 쓰는 quantizer로 이론값과의 차이를 줄여요.
+- `M-15` [dMX: Differentiable Mixed-Precision Assignment for Low-Precision Floating-Point Formats](https://arxiv.org/abs/2606.04115) (2026.06): layer마다 MXFP4와 MXFP8 가운데 무엇을 쓸지 학습해요. 1~2B 모델로만 시험했어요.
+- `M-16` [Mix-QVLA: Task-Evidence-Aware Mixed-Precision Quantization of Vision-Language-Action Models](https://arxiv.org/abs/2606.19565) (2026.06): action 결정을 뒷받침하는 task evidence로 민감도를 재요. LIBERO에서 W4A4가 96.3%를 내요. OpenVLA 계열만 시험했어요.
+- `M-17` [MixQuant: Adaptive Mixed-Precision Quantization for Large Language Models](https://arxiv.org/abs/2607.23047) (2026.07): 앞 layer의 bit에 따라 달라지는 뒤 layer의 민감도를 반영해요. 한 번 calibration하면 여러 메모리 예산에 쓸 수 있어요.
+- `M-18` [Layerwise Error Attribution for Fast and Robust Mixed-Precision Post-Training Quantization](https://arxiv.org/abs/2610.09877) (2026.10): layer별 오차의 확률적 상한을 구하고 그 값으로 bit를 나눠요. 비교 방법보다 28~2,570배 빨라요. weight만 quantize했어요.
+- `M-19` [Mixed Precision Scaling Laws for Quantized Pretraining](https://arxiv.org/abs/2610.17637) (2026.10): forward와 backward의 정밀도를 나눠 loss를 예측해요. 계산 예산이 클수록 더 높은 정밀도가 유리하다고 봐요. 0.9B 이하 모델로 확인했어요.
+- `M-20` [Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models](https://arxiv.org/abs/2610.38661) (2026.10): layer 묶음의 bit를 하나씩 낮추고 closed-loop 성공률이 유지될 때만 받아들여요. LIBERO에서는 원본에 가깝지만 실제 로봇의 π0.5는 6번 모두 실패했어요.
+
 ## 4단계. Diffusion
 
 timestep마다 activation 분포가 달라지는 문제를 다뤄요. denoising을 반복하면 quantization 오차는 어떻게 쌓일까요?
@@ -86,12 +111,29 @@ quantize한 모델을 계획과 제어에 쓸 때를 다뤄요. QuantWM, Dithere
 - `P-6` [VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization for Vision-Language-Action Models](https://arxiv.org/abs/2609.25376) (2026.09): 94,574 episode로 layer 범위, 수치 형식, calibration의 상호작용을 재요. 민감한 layer는 모델과 recipe에 따라 달라진다고 봐요.
 - `P-7` [Q-WAM: 4-Bit Quantization of World Action Models with Action-Subspace Protection](https://arxiv.org/abs/2609.33269) (2026.09): rounding 오차가 action에 주는 영향을 Gramian으로 재고 민감한 방향을 보호해요. RoboTwin에서 원본과의 차이가 1.1%p 이내예요.
 
-## 검증과 제어 트랙
+## Guarantee 트랙
 
-quantize한 network가 안전 조건을 지키는지 증명해요. Bit-Exact Verification, Finite-Precision Safe Control, MonDEQ Certificate 순서로 시작해요. quantization 오차를 어떤 외란으로 봐야 closed-loop 보장이 유지될까요?
+quantize한 뒤에도 성립하는 보장을 다뤄요. Robust Error Bounds, QEBVerif, Aster, Nexus, Finite-Precision Safe Control 순서로 시작해요. 앞의 셋은 network의 출력 오차를, 뒤의 둘은 closed-loop 안전을 봐요. network의 출력 오차가 작으면 closed-loop도 안전할까요?
 
 - `V-1` [Scalable Verification of Quantized Neural Networks (Technical Report)](https://arxiv.org/abs/2012.08185) (2020.12): rounding까지 그대로 반영한 검증이 PSPACE-hard임을 보이고 SMT 검증을 빠르게 만들어요. 작은 분류 network로 시험했어요.
 - `V-2` [Neural Network Compression of ACAS Xu Early Prototype is Unsafe: Closed-Loop Verification through Quantized State Backreachability](https://arxiv.org/abs/2201.06626) (2022.01): 상태를 격자로 quantize해 closed-loop 안전을 검증해요. weight quantization은 다루지 않아요. 원래 network에서도 충돌을 찾았어요.
 - `V-3` [Towards Efficient Verification of Quantized Neural Networks](https://arxiv.org/abs/2312.12679) (2023.12): integer linear programming에 휴리스틱 탐색과 bound propagation을 더해 quantize한 network를 검증해요.
 - `V-4` [Of Good Demons and Bad Angels: Guaranteeing Safe Control under Finite Precision](https://arxiv.org/abs/2507.22760) (2025.07): 센서, 구동, 계산의 유한 정밀도 오차가 있어도 무한 시간 안전을 보장해요. 이미 증명된 안전 영역이 있어야 해요.
 - `V-5` [Quantization Robustness of Monotone Operator Equilibrium Networks](https://arxiv.org/abs/2603.10562) (2026.03): weight 변화량 하나만 확인하면 수렴이 유지되는지 보장하는 조건을 줘요. MNIST로만 시험했고 closed-loop 제어는 후속 과제예요.
+- `V-6` [Exact minimum number of bits to stabilize a linear system](https://arxiv.org/abs/1807.07686) (2018.07): 선형 시스템을 안정시키는 데 필요한 최소 quantization 단계 수를 정확히 구해요. 여기서 bit는 weight가 아닌 상태 정보를 보내는 데 써요.
+- `V-7` [Defensive Quantization: When Efficiency Meets Robustness](https://arxiv.org/abs/1904.08444) (2019.04): Lipschitz constant를 제한해서 quantization 오차가 layer를 지나며 커지지 않게 해요.
+- `V-8` [Efficient and Accurate Estimation of Lipschitz Constants for Deep Neural Networks](https://arxiv.org/abs/1906.04893) (2019.06): semidefinite programming으로 network의 Lipschitz constant를 촘촘하게 구해요. 오차가 출력까지 얼마나 커지는지 재는 도구예요.
+- `V-9` [Automatic Perturbation Analysis for Scalable Certified Robustness and Beyond](https://arxiv.org/abs/2002.12920) (2020.02): 입력이나 weight가 바뀔 때 출력의 범위를 자동으로 계산해요. weight quantization 오차에도 쓸 수 있어요.
+- `V-10` [How Many Bits Does it Take to Quantize Your Neural Network?](https://doi.org/10.1007/978-3-030-45237-7_5) (2020.04): bit를 늘린다고 robustness가 꼭 좋아지지는 않는다는 것을 보여요. bit마다 따로 검증해야 해요.
+- `V-11` [Robust error bounds for quantised and pruned neural networks](https://arxiv.org/abs/2012.00138) (2020.12): quantization이나 pruning으로 생기는 최악의 출력 오차를 semidefinite programming으로 구해요. 제어 loop와 layer별 bit는 다루지 않아요.
+- `V-12` [Contraction Theory for Nonlinear Stability Analysis and Learning-based Control: A Tutorial Overview](https://arxiv.org/abs/2110.00675) (2021.10): contraction theory를 정리해요. 두 궤적이 서로 가까워지는 성질로 안정성을 증명해요. 학습한 제어기의 오차를 다루는 방법도 설명해요.
+- `V-13` [Quantization-aware Interval Bound Propagation for Training Certifiably Robust Quantized Neural Networks](https://arxiv.org/abs/2211.16187) (2022.11): quantization을 반영한 interval bound로 학습해 robustness를 검증하기 쉬운 network를 만들어요.
+- `V-14` [QEBVerif: Quantization Error Bound Verification of Neural Networks](https://arxiv.org/abs/2212.02781) (2022.12): 원본과 quantize한 network의 출력 차이가 정한 범위를 넘지 않는지 검증해요. 뉴런 310~4,890개인 network로 시험했어요.
+- `V-15` [Sound Mixed Fixed-Point Quantization of Neural Networks](https://doi.org/10.1145/3609118) (2023.09): 출력 오차의 상한을 주면 이를 반드시 지키는 mixed-precision 고정소수점 배분을 찾아요. closed-loop 안전은 따로 증명해야 해요.
+- `V-16` [Lyapunov-stable Neural Control for State and Output Feedback: A Novel Formulation](https://arxiv.org/abs/2404.07956) (2024.04): 신경망 제어기와 Lyapunov 함수를 함께 학습하고 안정성을 검증해요. 관측만으로 제어하는 경우도 다뤄요.
+- `V-17` [Toward Precision-Aware Safe Neural-Controlled Cyber-Physical Systems](https://doi.org/10.1109/LES.2024.3444004) (2024.12): 오차를 넣은 reachability로 closed-loop 안전을 확인한 뒤 Aster로 bit를 나눠요. 오차 상한은 사용자가 정하고 유한 시간만 보장해요. 12개 가운데 8개에서 안전을 확인했어요.
+- `V-18` [Conformal Contraction for Robust Nonlinear Control with Distribution-Free Uncertainty Quantification](https://arxiv.org/abs/2507.13613) (2025.07): contraction에 conformal prediction을 더해 모델 오차의 분포를 몰라도 추종 오차를 확률로 보장해요.
+- `V-19` [Learning Quantized Continuous Controllers for Integer Hardware](https://arxiv.org/abs/2511.07046) (2025.11): 연속 제어 policy를 QAT로 2~3-bit까지 줄여 FPGA에서 돌려요. 보상만으로 bit를 고르고 안전 보장은 하지 않아요.
+- `V-20` [TorchLean: Formalizing Neural Networks in Lean](https://arxiv.org/abs/2602.22631) (2026.02): network와 부동소수점 연산을 Lean으로 형식화하고 bound를 검사해요. 제어기 검증 한 번에 Python은 0.015초, 이 방법은 1,212초가 걸려요.
+- `V-21` [Lipschitz-Based Robustness Certification Under Floating-Point Execution](https://arxiv.org/abs/2603.13334) (2026.03): 실수 연산으로 얻은 robustness 보장이 부동소수점 실행에서도 성립하는 조건을 증명해요. float32에서는 되지만 float16에서는 하나도 보장하지 못해요.
+- `V-22` [When Neural Networks Replace Controllers: A Review of Inherited Properties and Closed-Loop Guarantees](https://arxiv.org/abs/2612.32695) (2026.12): 기존 제어기를 신경망으로 바꿀 때 closed-loop 보장이 어디까지 이어지는지 정리한 리뷰예요.
