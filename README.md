@@ -6,6 +6,7 @@ Vision-Language-Action model(VLA), World Action Model(WAM), 그리고 두 계열
 
 - 레포를 내려받아 `index.html`을 브라우저로 열면 인터랙티브 그래프가 나와요.
 - 월별 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 있어요.
+- 논문을 고르는 기준은 [CRITERIA.md](CRITERIA.md)에 있어요.
 - 논문 선정, 핵심 표시, 점선 관계는 편집자의 해석이에요. 설명은 대체로 초록을 보고 썼으니, 인용하기 전에 원문을 확인해요.
 
 ## 논문 목록

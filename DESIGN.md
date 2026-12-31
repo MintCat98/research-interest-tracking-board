@@ -9,7 +9,7 @@ description: >-
 
 colors:
   # Accent currently used by index.html. Change it here and in --primary together.
-  # Never fall back to blue — it is the AI default. Ask the user before changing it.
+  # Never fall back to blue — it is the AI default. Confirmed by the owner on 2026-12-31.
   primary: "#D01D11"
   on-primary: "#FFFFFF"
   light:
