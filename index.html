@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VLA와 WAM 논문 지도</title>
-<meta name="claude:search" content="Interactive paper map and reading roadmap for Vision-Language-Action models, World Action Models and their quantization, in Korean. Papers sit on a vertical timeline in six tracks with lineage arrows; each card links to arXiv, and a second view shows the core reading path. Clean white, text-first look with borderless cards. Also a literature map, citation graph, study roadmap.">
+<meta name="claude:search" content="Interactive paper map and reading roadmap for Vision-Language-Action models, World Action Models and their quantization, in Korean. Papers sit on a vertical timeline in six tracks with lineage arrows; each card links to arXiv, and a second view shows the core reading path. A second tab explains the papers stage by stage. Light and dark modes. Clean white, text-first look with borderless cards. Also a literature map, citation graph, study roadmap.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* accent를 바꾸려면 --primary와 --on-primary만 고쳐요 */
@@ -19,7 +19,10 @@ p{margin:0;max-width:44em}a{color:inherit}.lead{font-size:17px;color:var(--mute)
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>try{const m=localStorage.getItem("mode");if(/^(light|dark)$/.test(m))document.documentElement.dataset.mode=m}catch{}</script></head><body>
 <style>
-header{padding-block:40px 16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}header>div{flex:1 1 300px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:24px}.tabs button{font:700 17px/1.2 inherit;font-family:inherit;height:52px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
+.tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+header{padding-block:32px 8px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}header>div{flex:1 1 300px}
 #mode{flex:none;font:600 15px/1.2 inherit;font-family:inherit;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 .bar{position:sticky;top:0;z-index:9;background:var(--bg);padding-block:8px}
 .bar .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
@@ -48,12 +51,17 @@ path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4
 </style>
 <header class="w"><div><h1>VLA와 WAM 논문, 순서대로 쉽게 읽어요</h1>
 <p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></div><button id="mode" type="button">라이트 모드로 보기</button></header>
+<div class="w"><div class="tabs" role="tablist" aria-label="보기 선택"><button id="t-map" role="tab" aria-controls="p-map">지도 보기</button><button id="t-papers" role="tab" aria-controls="p-papers">설명 보기</button></div></div>
 <main>
+<div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div class="bar"><div class="w"><div class="seg" role="group" aria-label="그래프 보기"><button id="m0" aria-pressed="true">기술 계보 보기</button><button id="m1" aria-pressed="false">핵심 경로 보기</button></div>
 <div id="info" aria-live="polite"></div></div></div>
 <div class="w"><div class="scroll" tabindex="0" role="region" aria-label="논문 계보 그래프"><div id="board"></div></div>
 <p class="how">아래로 갈수록 최신 논문이에요. 카드 왼쪽 위 번호는 단계와 순번이고 Q는 quantization이에요. 실선은 뒤 논문이 앞 논문을 직접 쓰거나 비교한 관계예요. 점선은 흐름을 이해하기 쉽게 이은 해석이에요. 위치는 arXiv 번호의 연월을 따라요.</p></div>
+</div>
 <style>
+.pick{display:flex;gap:8px;overflow-x:auto;padding-block:16px 8px}.pick button{flex:none;font:600 15px/1.2 inherit;font-family:inherit;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+.pick [aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 .st{padding-block:32px}.st>div:first-child{margin-bottom:16px}
 .st p{color:var(--mute)}.st .q{color:var(--ink);font-weight:600;margin-top:8px}
 .cs{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
@@ -66,7 +74,7 @@ footer{background:var(--surface);margin-top:40px;padding-block:32px calc(40px + 
 footer .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer small{font-size:12px;line-height:1.5;color:var(--mute);flex-basis:100%}
 </style>
-<section class="w"><h2>핵심 논문만 읽어도 흐름이 이어져요</h2><p class="lead">단계마다 질문에 답해 보고 다음으로 넘어가요.</p><div id="stages"></div></section>
+<section class="w" id="p-papers" role="tabpanel" aria-labelledby="t-papers" style="padding-top:32px" hidden><h2>핵심 논문만 읽어도 흐름이 이어져요</h2><p class="lead">단계마다 질문에 답해 보고 다음으로 넘어가요.</p><div class="pick" id="pick" role="group" aria-label="단계 선택"></div><div id="stages"></div></section>
 </main>
 <footer><div class="w"><div><b>VLA와 WAM 논문 지도</b><br><span id="upd"></span>에 업데이트했어요</div><a href="https://github.com/MintCat98/VLA-and-WAM-trends" target="_blank" rel="noopener">GitHub에서 데이터 보기</a><small>논문을 고른 기준과 점선 관계는 편집자의 해석이에요. 설명은 대체로 초록을 보고 썼으니, 인용하기 전에 원문을 확인해요.</small></div></footer>
 <script src="data.js"></script>
@@ -83,7 +91,7 @@ const M=Object.fromEntries(N.map(n=>[n[0],n])),$=i=>document.getElementById(i),B
 const ym=id=>'20'+id.slice(0,2)+'.'+id.slice(2,4);
 const url=n=>`href="https://arxiv.org/abs/${n[0]}" target="_blank" rel="noopener"`,nw=n=>isNew(n)?'<b class="new">NEW</b>':'';
 $('stages').innerHTML=S.map(s=>{const a=N.filter(n=>n[2].split('-')[0]==s.key),c=a.filter(n=>n[4]),o=a.filter(n=>!n[4]);
- return`<div class="st ${a.length>6?'wide':'side'}"><div><h3>${s.key=='Q'?'':s.key+'단계. '}${s.title}</h3><p>${s.note}</p>${s.q?`<p class="q">${s.q}</p>`:''}</div><div>${c.length?`<div class="cs">${c.map(n=>`<article class="c"><div class="meta"><span class="k">핵심 ${n[4]}</span><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><h4><a ${url(n)}>${n[5]}</a></h4><p>${n[6]}</p></article>`).join('')}</div>`:''}<ul>${o.map(n=>`<li><div class="meta"><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><a ${url(n)}>${n[5]}</a><p>${n[6]}</p></li>`).join('')}</ul></div></div>`}).join('');
+ return`<div data-s="${s.key}" class="st ${a.length>6?'wide':'side'}"><div><h3>${s.key=='Q'?'':s.key+'단계. '}${s.title}</h3><p>${s.note}</p>${s.q?`<p class="q">${s.q}</p>`:''}</div><div>${c.length?`<div class="cs">${c.map(n=>`<article class="c"><div class="meta"><span class="k">핵심 ${n[4]}</span><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><h4><a ${url(n)}>${n[5]}</a></h4><p>${n[6]}</p></article>`).join('')}</div>`:''}<ul>${o.map(n=>`<li><div class="meta"><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><a ${url(n)}>${n[5]}</a><p>${n[6]}</p></li>`).join('')}</ul></div></div>`}).join('');
 $('cnt').textContent=N.length;$('upd').textContent=D.updated;let h='';
 L.forEach((l,i)=>h+=`<div class="band" style="grid-column:${i+2};grid-row:1/${P.length+2}"></div><div class="lh" style="grid-column:${i+2};grid-row:1">${l}</div>`);
 P.forEach((p,r)=>{h+=`<div class="per" style="grid-column:1;grid-row:${r+2}">${p[0]}<small>${p[1]}</small></div>`;
@@ -92,6 +100,7 @@ B.innerHTML=h+'<svg aria-hidden="true"></svg>';
 const svg=B.querySelector('svg');let mode=0;
 const core=N.filter(n=>n[4]).sort((a,b)=>a[4]-b[4]),R=core.slice(1).map((n,i)=>[core[i][0],n[0],'',1]);
 function draw(){
+ if(!B.offsetWidth)return;
  const o=B.getBoundingClientRect(),Q={};
  for(const n of G){const r=$('n'+n[0]).getBoundingClientRect();Q[n[0]]={l:r.left-o.left,r:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top,c:(r.left+r.right)/2-o.left,k:n[3],p:per(n[0])}}
  const lx=[...B.querySelectorAll('.lh')].map(e=>{const r=e.getBoundingClientRect();return[r.left-o.left,r.right-o.left]});
@@ -125,5 +134,14 @@ const label=()=>$('mode').textContent=cur()=='dark'?'라이트 모드로 보기'
 $('mode').addEventListener('click',()=>{const m=cur()=='dark'?'light':'dark';if(m==sys())delete rt.dataset.mode;else rt.dataset.mode=m;
  try{rt.dataset.mode?localStorage.setItem('mode',m):localStorage.removeItem('mode')}catch{}label()});
 mq.addEventListener('change',label);const mo=new MutationObserver(label);mo.observe(rt,{attributes:true,attributeFilter:['data-theme']});label();
+// 설명 탭은 한 단계씩 보여주고 '전체'를 고르면 모두 펼쳐요
+const pick=k=>{for(const x of document.querySelectorAll('.st'))x.hidden=k!='all'&&x.dataset.s!=k;for(const x of $('pick').children)x.setAttribute('aria-pressed',x.dataset.k==k)};
+$('pick').innerHTML=S.map(s=>`<button type="button" data-k="${s.key}">${s.key=='Q'?'':s.key+'단계. '}${s.title}</button>`).join('')+'<button type="button" data-k="all">전체</button>';
+for(const x of $('pick').children)x.addEventListener('click',()=>pick(x.dataset.k));pick(S[0].key);
+// 탭은 주소의 #map, #papers를 따라가요
+const TB=['map','papers'],tab=()=>{const c=TB.includes(location.hash.slice(1))?location.hash.slice(1):'map';for(const t of TB){$('p-'+t).hidden=t!=c;$('t-'+t).setAttribute('aria-selected',t==c);$('t-'+t).tabIndex=t==c?0:-1}};
+const go=t=>{location.hash=t;tab();scrollTo(0,0)};
+TB.forEach((t,i)=>{$('t-'+t).addEventListener('click',()=>go(t));$('t-'+t).addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){const n=TB[1-i];go(n);$('t-'+n).focus()}})});
+addEventListener('hashchange',tab);tab();
 const ro=new ResizeObserver(draw);ro.observe(B);draw();base();document.fonts?.ready.then(draw);
 }</script></body></html>
