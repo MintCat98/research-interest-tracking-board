@@ -46,7 +46,8 @@ header{padding-block:32px 8px;display:flex;flex-wrap:wrap;gap:16px;justify-conte
 .dim .n.on small,.dim .n.on .new{color:inherit}.dim .n.cur .k{background:var(--on-primary);color:var(--primary)}
 path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4}
 .dim path.e{opacity:.12}.dim path.e.on{opacity:1;stroke:var(--primary);stroke-width:2.5}
-.how{font-size:14px;color:var(--mute);padding-block:12px 56px;max-width:64em}
+.lg{list-style:none;margin:0;padding:8px 0 12px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;line-height:1.55;color:var(--mute)}.lg li{display:flex;align-items:center;gap:8px}
+.lg svg{flex:none;width:36px;height:10px}.lg b{color:var(--ink);font-size:13px;font-weight:600}.lg .new{color:var(--primary);font-weight:700}
 @media(max-width:700px){.bar{position:static}#info{flex-basis:100%;min-height:0}}
 </style>
 <header class="w"><div><h1>VLA와 WAM 논문, 순서대로 쉽게 읽어요</h1>
@@ -56,8 +57,16 @@ path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4
 <div id="p-map" role="tabpanel" aria-labelledby="t-map">
 <div class="bar"><div class="w"><div class="seg" role="group" aria-label="그래프 보기"><button id="m0" aria-pressed="true">기술 계보 보기</button><button id="m1" aria-pressed="false">핵심 경로 보기</button></div>
 <div id="info" aria-live="polite"></div></div></div>
-<div class="w"><div class="scroll" tabindex="0" role="region" aria-label="논문 계보 그래프"><div id="board"></div></div>
-<p class="how">아래로 갈수록 최신 논문이에요. 카드 왼쪽 위 번호는 단계와 순번이고 Q는 quantization이에요. 실선은 뒤 논문이 앞 논문을 직접 쓰거나 비교한 관계예요. 점선은 흐름을 이해하기 쉽게 이은 해석이에요. 위치는 arXiv 번호의 연월을 따라요.</p></div>
+<div class="w"><ul class="lg" aria-label="그래프 읽는 법">
+<li><svg viewBox="0 0 36 10" aria-hidden="true"><path class="e" d="M0 5H29"/><path d="M28 1L36 5L28 9z" fill="var(--line)"/></svg>앞 논문을 직접 쓰거나 비교했어요</li>
+<li><svg viewBox="0 0 36 10" aria-hidden="true"><path class="e d" d="M0 5H29"/><path d="M28 1L36 5L28 9z" fill="var(--line)"/></svg>흐름을 해석해서 이었어요</li>
+<li><span class="k">핵심 1</span>핵심 경로에서 읽는 순서예요</li>
+<li><b>2-1</b>단계와 순번이에요</li>
+<li><b>Q-1</b>quantization 트랙이에요</li>
+<li id="lgn" hidden><b class="new">NEW</b>이번 달에 추가했어요</li>
+<li><b>↓</b>아래로 갈수록 최신이에요 (arXiv 연월 기준)</li></ul>
+<div class="scroll" tabindex="0" role="region" aria-label="논문 계보 그래프"><div id="board"></div></div>
+</div>
 </div>
 <style>
 .pick{display:flex;gap:8px;overflow-x:auto;padding-block:16px 8px}.pick button{flex:none;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
@@ -92,7 +101,7 @@ const ym=id=>'20'+id.slice(0,2)+'.'+id.slice(2,4);
 const url=n=>`href="https://arxiv.org/abs/${n[0]}" target="_blank" rel="noopener"`,nw=n=>isNew(n)?'<b class="new">NEW</b>':'';
 $('stages').innerHTML=S.map(s=>{const a=N.filter(n=>n[2].split('-')[0]==s.key),c=a.filter(n=>n[4]),o=a.filter(n=>!n[4]);
  return`<div data-s="${s.key}" class="st ${a.length>6?'wide':'side'}"><div><h3>${s.key=='Q'?'':s.key+'단계. '}${s.title}</h3><p>${s.note}</p>${s.q?`<p class="q">${s.q}</p>`:''}</div><div>${c.length?`<div class="cs">${c.map(n=>`<article class="c"><div class="meta"><span class="k">핵심 ${n[4]}</span><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><h4><a ${url(n)}>${n[5]}</a></h4><p>${n[6]}</p></article>`).join('')}</div>`:''}<ul>${o.map(n=>`<li><div class="meta"><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><a ${url(n)}>${n[5]}</a><p>${n[6]}</p></li>`).join('')}</ul></div></div>`}).join('');
-$('cnt').textContent=N.length;$('upd').textContent=D.updated;let h='';
+$('cnt').textContent=N.length;$('lgn').hidden=!N.some(isNew);$('upd').textContent=D.updated;let h='';
 L.forEach((l,i)=>h+=`<div class="band" style="grid-column:${i+2};grid-row:1/${P.length+2}"></div><div class="lh" style="grid-column:${i+2};grid-row:1">${l}</div>`);
 P.forEach((p,r)=>{h+=`<div class="per" style="grid-column:1;grid-row:${r+2}">${p[0]}<small>${p[1]}</small></div>`;
  L.forEach((_,i)=>h+=`<div class="cell" style="grid-column:${i+2};grid-row:${r+2}">${G.filter(n=>n[3]==i&&per(n[0])==r).map(n=>`<a class="n${n[4]?' core':''}" id="n${n[0]}" data-i="${n[0]}" ${url(n)}><small><span>${n[2]}${n[7]?' '+n[7]:''}</span>${nw(n)}${n[4]?`<span class="k">핵심 ${n[4]}</span>`:''}</small>${n[1]}</a>`).join('')}</div>`)});
