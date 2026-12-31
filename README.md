@@ -93,18 +93,18 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 - `Q-2` [SVDQuant: Absorbing Outliers by Low-Rank Components for 4-Bit Diffusion Models](https://arxiv.org/abs/2411.05007) (2024.11): outlier를 16-bit low-rank branch로 흡수해서 diffusion 모델을 4-bit로 줄여요.
 - `Q-3` [Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control](https://arxiv.org/abs/2412.01034) (2024.12): imitation learning의 fine-tuning에 quantization을 넣어요.
 - `Q-4` [Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control](https://arxiv.org/abs/2505.15304) (2025.05): 중요한 state의 loss에 가중치를 주면서 quantization-aware training을 해요.
-- ⭐ `Q-5` [BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation](https://arxiv.org/abs/2506.07530) (2025.06): BitNet b1.58 위에 만든 ternary {-1, 0, 1} native VLA예요.
-- ⭐ `Q-6` [QVLA: Not All Channels Are Equal in Vision-Language-Action Model's Quantization](https://arxiv.org/abs/2602.03782) (2026.02): 최종 action이 얼마나 변하는지 보고 channel마다 bit를 나눠요.
+- `Q-5` [BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation](https://arxiv.org/abs/2506.07530) (2025.06): BitNet b1.58 위에 만든 ternary {-1, 0, 1} native VLA예요.
+- `Q-6` [QVLA: Not All Channels Are Equal in Vision-Language-Action Model's Quantization](https://arxiv.org/abs/2602.03782) (2026.02): 최종 action이 얼마나 변하는지 보고 channel마다 bit를 나눠요.
 - `Q-7` [QuantVLA: Scale-Calibrated Post-Training Quantization for Vision-Language-Action Models](https://arxiv.org/abs/2602.20309) (2026.02): 다시 학습하지 않고 DiT action head까지 quantize해요.
 - `Q-8` [DA-PTQ: Drift-Aware Post-Training Quantization for Efficient Vision-Language-Action Models](https://arxiv.org/abs/2604.11572) (2026.04): 실행하면서 쌓이는 drift를 고려해서 quantize해요.
 - `Q-9` [Mix-QVLA: Task-Evidence-Aware Mixed-Precision Quantization of Vision-Language-Action Models](https://arxiv.org/abs/2606.19565) (2026.06): action 결정을 뒷받침하는 task evidence가 얼마나 남는지로 민감도를 재요.
-- ⭐ `Q-10` [VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization for Vision-Language-Action Models](https://arxiv.org/abs/2609.25376) (2026.09): layer 범위, 수치 형식, calibration이 서로 주는 영향을 closed-loop로 평가해요.
+- `Q-10` [VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization for Vision-Language-Action Models](https://arxiv.org/abs/2609.25376) (2026.09): layer 범위, 수치 형식, calibration이 서로 주는 영향을 closed-loop로 평가해요.
 - `Q-11` [FoldQuantVLA: Native Low-Bit Quantization of Vision-Language-Action Models via Consistent Folding](https://arxiv.org/abs/2609.24433) (2026.09): W4A4를 TensorRT로 Ada GPU와 Jetson AGX Orin에서 실행해요.
 - `Q-12` [CHASE-VLA: Post-Training Quantization Framework for Vision-Language-Action Models with Chunk-Aware Scale Estimation](https://arxiv.org/abs/2610.02666) (2026.10): 직전 action chunk를 보고 activation scale을 추정해요.
 - `Q-13` [QuantWAMs: Calibrating at the Right Granularity for World Action Models](https://arxiv.org/abs/2607.28405) (2026.07): 모델 구조, rollout 분포, task 목적에 맞춰 WAM을 calibration해요.
-- ⭐ `Q-14` [Q-WAM: 4-Bit Quantization of World Action Models with Action-Subspace Protection](https://arxiv.org/abs/2609.33269) (2026.09): rounding 오차가 최종 action에 주는 영향을 Gramian으로 재고 민감한 방향을 보호해요.
+- `Q-14` [Q-WAM: 4-Bit Quantization of World Action Models with Action-Subspace Protection](https://arxiv.org/abs/2609.33269) (2026.09): rounding 오차가 최종 action에 주는 영향을 Gramian으로 재고 민감한 방향을 보호해요.
 - `Q-15` [Predict Before You Deploy: Offline Prediction of Quantization-Induced Task Degradation for World Action Models](https://arxiv.org/abs/2609.19441) (2026.09): quantization으로 task 성능이 얼마나 떨어질지 offline에서 예측해요.
-- ⭐ `Q-16` [Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models](https://arxiv.org/abs/2611.25614) (2026.11): action 경로를 보호해도 남는 오차는 손상된 미래 latent에서 온다고 보고 그 latent를 보존해요.
+- `Q-16` [Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models](https://arxiv.org/abs/2611.25614) (2026.11): action 경로를 보호해도 남는 오차는 손상된 미래 latent에서 온다고 보고 그 latent를 보존해요.
 - `Q-17` [Quantization for Action, Execution for Deployment: Joint Precision and Execution Selection for World Action Models](https://arxiv.org/abs/2611.30195) (2026.11): bit 배분과 실행 방식을 함께 골라서 배포해요.
 
 ### Fault tolerance 트랙
