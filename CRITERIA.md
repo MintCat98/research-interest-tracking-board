@@ -18,7 +18,7 @@
 |---|---|
 | VLA와 WAM | VLA, WAM, WAM의 바탕이 되는 World Model, 비교 연구, 두 계열의 quantization, fault tolerance, safe control |
 | Quantization | PTQ, QAT, 1-bit, FP4 학습, mixed-precision, diffusion, 평가와 scaling, World Model과 policy의 quantization, guarantee(출력 오차의 상한, 검증, 보장을 지키는 bit 배분, closed-loop 안전) |
-| MARL | value decomposition, policy gradient, self-play, benchmark, communication과 관측, partner 협력, World Model, LLM, 로봇, 안전 분야로 확장한 연구 |
+| MARL | value decomposition, policy gradient, self-play, benchmark, communication과 관측, 부분관측(시야 제한, 가려진 partner의 추론), partner 협력(ad hoc teamwork, zero-shot coordination), World Model, LLM, 로봇, 안전 분야로 확장한 연구 |
 
 한 논문이 두 주제에 걸치면 양쪽에 넣을 수 있다. 이때 제목과 설명은 똑같이 쓴다.
 
@@ -78,7 +78,7 @@
 
 - VLA와 WAM: quantization, fault tolerance, safe control
 - Quantization: guarantee, mixed-precision, World Model과 policy, FP4 학습. guarantee에는 quantization을 직접 다루지 않아도 오차 상한이나 closed-loop 보장의 바탕이 되는 논문을 넣을 수 있다
-- MARL: communication과 관측, partner 협력, 부분관측 benchmark, 확장 연구
+- MARL: communication과 관측, 부분관측(시야 제한, belief 추론, 환경), partner 협력(AHT, ZSC, 평가), 확장 연구
 
 트랙마다 이렇게 확인한다.
 

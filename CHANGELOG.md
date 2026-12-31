@@ -27,6 +27,14 @@
 
 ### MARL
 
+- 37편 추가. 부분관측 트랙(O)을 새로 두고 시야, 추론, 환경으로 구분. partner 협력 트랙은 AHT, ZSC, 평가로 구분
+- TeamCraft 추가. 1인칭 화면으로 협력하는 Minecraft benchmark이며 RL이 아니라 모방학습으로 평가함
+- 본문으로 확인: TeamCraft, OvercookedV2, MARVEL, AIM, PIP, Allocentric Belief, ICRL4AHT, HOLA, MATE, Coding Agents ZSC. 이번에 넣은 나머지 논문은 초록으로 확인. Close Encounters는 본문을 열지 못해 초록과 검색 결과로 확인
+- 저자를 논문 밖에서 확인한 논문은 TeamCraft, OvercookedV2, MARVEL, Hanabi Challenge. 나머지는 2027년 3월에 확인
+- 제외: L-BRDiv(2308.09595). BRDiv, ROTATE와 역할이 겹침
+- 제외: SBC(2605.11688), TSCS(2605.15400), SAN(2612.40925). Overcooked에서 다양한 상황이나 partner로 연습하는 역할이 MEP, HSP, UPD와 겹침
+- 제외: TeamworkBench(2612.45869), MAS-World(2612.46738). LLM의 건축 협업을 평가하는 역할이 MINDcraft와 겹침
+- 제외: Inferring Belief States(2403.11955). 시야 모양을 바꿔 비교하지만 MARL이 아니라 사람의 상황 인식을 추정하는 연구
 - 새 주제, 51편. value decomposition, policy gradient, self-play를 기본 흐름으로 두고 핵심 경로 10편을 지정
 - 관심 트랙 세 개를 둠. communication과 관측, partner 협력, 확장 연구(World Model, LLM, 로봇, 안전)
 - 제외: Remembering the Markov Property(2507.18333). 같은 연구진의 후속 논문 Dec-POMDP Probing이 더 많은 환경을 다룸

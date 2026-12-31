@@ -1,6 +1,6 @@
 # MARL 발전 흐름
 
-마지막 업데이트: 2026-12-31, 논문 51편 (⭐는 핵심 학습 경로)
+마지막 업데이트: 2026-12-31, 논문 88편 (⭐는 핵심 학습 경로)
 
 ## 0단계. 지도 그리기
 
@@ -53,6 +53,8 @@ cooperative MARL의 문제 설정과 CTDE부터 익혀요. 중앙에서 학습�
 - `4-7` [JaxMARL: Multi-Agent RL Environments and Algorithms in JAX](https://arxiv.org/abs/2311.10090) (2023.11): 여러 MARL 환경과 알고리즘을 JAX로 옮겨 GPU에서 빠르게 돌려요.
 - `4-8` [Multi-Agent Craftax: Benchmarking Open-Ended Multi-Agent Reinforcement Learning at the Hyperscale](https://arxiv.org/abs/2511.04904) (2025.11): Minecraft와 비슷한 부분관측 환경이에요. agent 4개의 2.5억 step을 GPU 한 장으로 57분에 돌려요. 기존 방법은 긴 협력에서 모두 고전해요.
 - `4-9` [Probing Dec-POMDP Reasoning in Cooperative MARL](https://arxiv.org/abs/2602.20804) (2026.02): benchmark 37개 중 절반 넘는 곳에서 기억이 없는 policy도 기억이 있는 policy만큼 잘해요. 부분관측 추론을 시험하는지 먼저 확인하라고 권해요.
+- `4-10` [TeamCraft: A Benchmark for Multi-Modal Multi-Agent Systems in Minecraft](https://arxiv.org/abs/2412.05255) (2024.12): Minecraft에서 1인칭 화면을 보고 협력하는 benchmark예요. RL이 아니라 시연을 따라 배우는 VLA를 평가해요. 자기 화면만 보는 분산 방식은 건축과 농사의 성공률이 0%였어요.
+- `4-11` [Collaborating Action by Action: A Multi-agent LLM Framework for Embodied Reasoning](https://arxiv.org/abs/2504.17950) (2025.04): LLM agent가 Minecraft에서 협력하는 플랫폼과 MineCollab benchmark예요. 자세한 계획을 말로 나눠야 하면 성능이 최대 15% 떨어져요.
 
 ## Communication과 관측 트랙
 
@@ -65,10 +67,25 @@ cooperative MARL의 문제 설정과 CTDE부터 익혀요. 중앙에서 학습�
 - `C-5` [Bandwidth-constrained Variational Message Encoding for Cooperative Multi-agent Reinforcement Learning](https://arxiv.org/abs/2512.11179) (2025.12): 메시지를 확률 분포로 압축해요. SMAC 3s5z에서 메시지 크기를 83% 줄이고도 승률이 더 높아요. 촘촘한 통신에서는 이득이 작아요.
 - `C-6` [Decoupling Communication from Policy: Robust MARL under Bandwidth Constraints](https://arxiv.org/abs/2605.21085) (2026.05): 메시지 경로를 policy의 latent에서 떼어내 통신량이 적어도 버텨요. packet loss와 지연은 다루지 않아요.
 - `C-7` [Adaptive Sensing for Cooperative Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2612.14359) (2026.12): task action과 별도로 무엇을 관측할지 고르고 그 기여도를 따로 계산해요. LBF, SMAX, predator-prey 평균이 0.630으로 가장 좋은 baseline의 0.530보다 높아요. 주요 실험에서는 관측 비용을 0으로 뒀어요.
+- `C-8` [Multi-agent active perception with prediction rewards](https://arxiv.org/abs/2010.11835) (2020.10): 여러 agent가 숨은 변수를 알아내려고 관측을 모으는 문제를 Dec-POMDP로 풀어요. agent마다 따로 예측하게 바꿔도 손실이 일정 범위를 넘지 않음을 증명해요.
+
+## 부분관측 트랙
+
+시야가 좁아 partner나 환경의 일부가 보이지 않는 MARL이에요. PRIMAL, MARVEL, PIP, Allocentric Belief 순서로 시작해요. partner가 시야 밖에 있을 때 무엇을 보고 상태를 추정할까요?
+
+- `O-1` [Deep Decentralized Multi-task Multi-Agent Reinforcement Learning under Partial Observability](https://arxiv.org/abs/1703.06182) (2017.03): 부분관측에서 agent마다 따로 학습하고 여러 task의 policy를 하나로 합쳐요.
+- `O-2` [PRIMAL: Pathfinding via Reinforcement and Imitation Multi-Agent Learning](https://arxiv.org/abs/1809.03531) (2018.09): 주변만 보는 로봇들이 각자 길을 찾아요. 중앙 planner의 시연과 RL을 함께 써요.
+- `O-3` [MineLand: Simulating Large-Scale Multi-Agent Interactions with Limited Multimodal Senses and Physical Needs](https://arxiv.org/abs/2403.19267) (2024.03): 시각과 청각이 제한된 agent를 64개 이상 돌리는 Minecraft simulator예요.
+- `O-4` [POGEMA: A Benchmark Platform for Cooperative Multi-Agent Pathfinding](https://arxiv.org/abs/2407.14931) (2024.07): 여러 로봇의 길 찾기에서 고전 탐색과 학습 방법을 같은 조건으로 비교해요.
+- `O-5` [MARVEL: Multi-Agent Reinforcement Learning for constrained field-of-View multi-robot Exploration in Large-scale environments](https://arxiv.org/abs/2502.20217) (2025.02): 시야각이 120도인 로봇들이 갈 곳과 바라볼 방향을 함께 골라요. 4대일 때 이동 거리가 가장 좋은 baseline보다 14.2% 짧아요. 지도 공유와 완벽한 통신을 가정해요.
+- `O-6` [Think How Your Teammates Think: Active Inference Can Benefit Decentralized Execution](https://arxiv.org/abs/2511.18761) (2025.11): 통신 없이 자기 관측만으로 팀원의 관측, 믿음, action을 추정해요. 학습할 때는 팀원의 실제 action을 정답으로 써요.
+- `O-7` [Partially Observable Zero-shot coordination by Predicting Intention of Partner](https://arxiv.org/abs/2610.08142) (2026.10): 시야 밖에 있는 partner의 위치와 행동 성향을 추정해 처음 만난 상대와 협력해요. 5x5나 7x7 시야의 환경과 66명 실험에서 baseline을 앞서요. 학습할 때는 partner의 실제 상태가 필요해요.
+- `O-8` [Communications-free Collective Intelligence Via Allocentric Belief](https://arxiv.org/abs/2611.24858) (2026.11): 한 번에 대상 하나만 볼 수 있을 때 모두가 같은 대상을 보고 팀 상태를 추정해요. predator-prey 성공률이 92.0%로 각자 볼 곳을 고르는 방식의 13.3%보다 높아요. simulation 결과이고 관찰 대상의 policy는 고정돼 있어요.
+- `O-9` [Close encounters: decentralized multi-agent policy learning for contact-rich embodied interaction](https://arxiv.org/abs/2612.37736) (2026.12): 시선 방향의 90도 시야만 가진 가상 인간 둘이 접촉이 많은 동작을 함께 해요. policy 하나를 둘이 나눠 써요.
 
 ## Partner 협력 트랙
 
-처음 만난 partner와 협력해요. Other-Play, FCP, LIAM, UPD 순서로 시작해요. partner의 정보를 관측, 공유, 예측 중 무엇으로 얻는 게 나을까요?
+처음 만난 partner와 협력해요. ZSC는 따로 학습한 agent끼리 바로 맞추고, AHT는 모르는 팀원에게 맞춰 가요. Other-Play, FCP, OvercookedV2, NAHT, ROTATE 순서로 시작해요. partner의 정보를 관측, 공유, 예측 중 무엇으로 얻는 게 나을까요?
 
 - `T-1` [Modeling Others using Oneself in Multi-Agent Reinforcement Learning](https://arxiv.org/abs/1802.09640) (2018.02): 자기 policy를 이용해 다른 agent의 목표를 추론해요.
 - `T-2` [On the Utility of Learning about Humans for Human-AI Coordination](https://arxiv.org/abs/1910.05789) (2019.10): self-play로 배운 agent는 사람과 잘 맞지 않아요. 사람 모델로 학습하면 나아져요.
@@ -79,6 +96,31 @@ cooperative MARL의 문제 설정과 CTDE부터 익혀요. 중앙에서 학습�
 - `T-7` [Unsupervised Partner Design Enables Robust Ad-hoc Teamwork](https://arxiv.org/abs/2508.06336) (2025.08): partner 집단을 미리 만들지 않고 학습 중에 만들어 골라요. Overcooked 평균이 94.4로 E3T의 76.8보다 높고 12명과의 실험도 했어요.
 - `T-8` [Observe, Share, or Predict? Disentangling Partner Information in Embodied Multi-Agent Collaboration](https://arxiv.org/abs/2610.16895) (2026.10): partner를 관측하면 작업 품질이 오르고 정보를 나누면 step이 최대 25% 줄어요. 다음 행동을 예측하면 대체로 나빠졌어요. LLM planner로 한 simulation이에요.
 - `T-9` [Ad-Hoc Teamwork from Human Demonstrations](https://arxiv.org/abs/2612.08646) (2026.12): 사람의 시연에서 협력 방식의 종류를 찾아 연습 상대를 만들어요. Hanabi로 시험했어요.
+- `T-10` [The Hanabi Challenge: A New Frontier for AI Research](https://arxiv.org/abs/1902.00506) (2019.02): 자기 카드는 못 보고 남의 카드만 보는 협력 게임으로 상대의 믿음과 의도를 추론하는 능력을 시험해요.
+- `T-11` [Off-Belief Learning](https://arxiv.org/abs/2103.04000) (2021.03): 상대의 지난 action에 숨은 약속이 없다고 보고 학습해 임의의 약속이 생기지 않게 해요.
+- `T-12` [Maximum Entropy Population-Based Training for Zero-Shot Human-AI Coordination](https://arxiv.org/abs/2112.11701) (2021.12): partner 집단의 entropy를 높여 서로 다른 상대를 만들고 그 집단과 연습해요.
+- `T-13` [Assisting Unknown Teammates in Unknown Tasks: Ad Hoc Teamwork under Partial Observability](https://arxiv.org/abs/2201.03538) (2022.01): 팀원의 action이 보이지 않아도 자기 관측으로 팀이 하는 task를 알아내요.
+- `T-14` [Generating Teammates for Training Robust Ad Hoc Teamwork Agents via Best-Response Diversity](https://arxiv.org/abs/2207.14138) (2022.07): 최선의 대응이 서로 달라지도록 연습 상대를 만들어요. 겉만 다른 팀원이 생기는 문제를 줄여요.
+- `T-15` [A General Learning Framework for Open Ad Hoc Teamwork Using Graph-based Policy Learning](https://arxiv.org/abs/2210.05448) (2022.10): GPL을 부분관측으로 넓혀요. 팀원이 드나들어도 숨은 상태의 belief를 유지해요.
+- `T-16` [Learning Zero-Shot Cooperation with Humans, Assuming Humans Are Biased](https://arxiv.org/abs/2302.01605) (2023.02): 사람마다 선호가 다르다고 보고 숨은 보상으로 편향된 partner를 만들어 연습해요.
+- `T-17` [ZSC-Eval: An Evaluation Toolkit and Benchmark for Multi-agent Zero-shot Coordination](https://arxiv.org/abs/2310.05208) (2023.10): 평가용 partner를 만들고 고르는 방법까지 갖춘 ZSC benchmark예요.
+- `T-18` [N-Agent Ad Hoc Teamwork](https://arxiv.org/abs/2404.10740) (2024.04): 한 명이 아니라 여러 명을 조종하면서 수와 종류가 바뀌는 모르는 팀원과 협력해요.
+- `T-19` [Learning to Cooperate with Humans using Generative Agents](https://arxiv.org/abs/2411.13934) (2024.11): 사람 partner의 생성 모델을 학습해 다양한 전략의 연습 상대를 뽑아요.
+- `T-20` [OvercookedV2: Rethinking Overcooked for Zero-Shot Coordination](https://arxiv.org/abs/2503.17821) (2025.03): 기존 Overcooked의 ZSC 실패는 주로 학습 때 못 본 상태 때문이라고 밝혀요. 새 버전은 시야 반경을 제한하고 agent마다 다른 정보를 줘요. 시험한 방법은 모두 처음 만난 상대와 점수가 떨어져요.
+- `T-21` [Cross-environment Cooperation Enables Zero-shot Multi-agent Coordination](https://arxiv.org/abs/2504.12714) (2025.04): partner는 하나로 두고 환경을 수없이 바꿔 학습해요. 처음 보는 상대와 문제에 모두 대응해요.
+- `T-22` [ROTATE: Regret-driven Open-ended Training for Ad Hoc Teamwork](https://arxiv.org/abs/2505.23686) (2025.05): agent의 약점을 드러내는 팀원을 만드는 일과 agent 학습을 번갈아 해요.
+- `T-23` [Ad-Hoc Human-AI Coordination Challenge](https://arxiv.org/abs/2506.21490) (2025.06): 사람의 게임 기록으로 만든 대리 agent로 Hanabi에서 사람과의 협력을 평가해요.
+- `T-24` [CooT: Learning to Coordinate In-Context with Coordination Transformers](https://arxiv.org/abs/2506.23549) (2025.06): partner의 행동을 context로 보고 fine-tuning 없이 바로 맞춰요.
+- `T-25` [The Yokai Learning Environment: Tracking Beliefs Over Space and Time](https://arxiv.org/abs/2508.12480) (2025.08): 움직이는 카드의 belief를 추적해야 하는 ZSC benchmark예요. Hanabi에서 잘하던 방법이 여기서는 처음 만난 상대와 점수가 떨어져요.
+- `T-26` [Benchmarking the Limits of In-Context Reinforcement Learning for Ad-Hoc Teamwork](https://arxiv.org/abs/2605.24423) (2026.05): in-context RL이 모르는 팀원에게 적응하는지 5x5 시야의 OvercookedV2로 시험해요. 여러 조건에서 무작위 policy보다 못하고 시간이 지나도 나아지지 않아요.
+- `T-27` [Multi-Robot Open Adaptive Teaming Across Unseen Environments, Partners, and Scales](https://arxiv.org/abs/2607.04972) (2026.07): 처음 보는 환경과 팀원, 바뀌는 팀 규모를 함께 다뤄요. 팀 규모를 고정하면 성공률이 82%로 FCP의 72%보다 높지만, 처음 보는 배치에서는 44%로 PBT의 42.67%와 비슷해요. 실제 드론과 사족 로봇의 성공률은 보고하지 않아요.
+- `T-28` [Is Inter-Seed Cross-Play Enough? Evaluating the Robustness of Zero-Shot Coordination Algorithms to Implementation Details](https://arxiv.org/abs/2608.03644) (2026.08): 구현 세부를 바꿔도 결론이 유지되는지 Other-Play로 확인해요. seed만 바꾸는 기존 평가도 쓸 만하다고 봐요.
+- `T-29` [JaxAHT: A JAX-Based Library for Ad Hoc Teamwork](https://arxiv.org/abs/2609.13716) (2026.09): AHT 학습과 평가를 JAX로 묶어 PyTorch 구현보다 약 95배 빨라요. 계산량을 맞춰 비교하면 늘 가장 좋은 알고리즘은 없어요.
+- `T-30` [Grounded Joint-Attention Other-Play for Zero-Shot Coordination](https://arxiv.org/abs/2610.06025) (2026.10): partner의 attention map을 입력으로 받아 같은 물체에 주목하게 해요. OvercookedV2에서 처음 만난 상대와의 점수가 132.2로 Other-Play의 116.8보다 높아요. layout 하나에서만 시험했어요.
+- `T-31` [Zero-Shot Coordination among LLM Agents](https://arxiv.org/abs/2611.06409) (2026.11): 최신 LLM agent도 단순한 환경에서 처음 만난 상대와 맞추기 어려워해요. partner의 믿음을 잘 추론하지 못해요.
+- `T-32` [Coding Agents Are Zero-Shot Coordinators](https://arxiv.org/abs/2611.37528) (2026.11): coding agent가 policy를 코드로 쓰고 self-play 결과를 보며 고쳐요. OvercookedV2와 Yokai에서 기존 방법을 앞서지만 Hanabi에서는 뒤져요.
+- `T-33` [Unifying Partner and Environment Diversity to Improve Human-AI Coordination](https://arxiv.org/abs/2611.32031) (2026.11): 여러 환경에서 만든 partner 집단과 연습해 환경과 상대가 모두 새로울 때를 대비해요.
+- `T-34` [PACT: Pre-Action Conditioned with Team Attention for Open Ad Hoc Teamwork](https://arxiv.org/abs/2612.20584) (2026.12): 팀 상태를 더 잘 추정해도 점수는 떨어질 수 있음을 보여요. 후보 action마다 추정한 정보를 따로 골라 써요.
 
 ## 확장 연구 트랙
 

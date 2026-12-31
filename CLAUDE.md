@@ -33,7 +33,7 @@
 - `papers`
   - `id`: arXiv ID, `name`: 카드용 짧은 이름, `title`: 논문의 전체 제목
   - `url`: arXiv에 없는 논문만 DOI 주소를 적음. 이때 `id`는 `출판 연월-이름`(예: `2309-aster`)으로 씀
-  - `code`: 단계-순번. 트랙은 문자를 씀. VLA와 WAM은 W, Q, F, Quantization은 M, P, V, MARL은 C, T, X. 새 논문은 해당 단계의 마지막 번호 다음을 사용하고, 기존 번호는 바꾸지 않음
+  - `code`: 단계-순번. 트랙은 문자를 씀. VLA와 WAM은 W, Q, F, Quantization은 M, P, V, MARL은 C, O, T, X. 새 논문은 해당 단계의 마지막 번호 다음을 사용하고, 기존 번호는 바꾸지 않음
   - `lane`: `lanes`의 index, 목록에만 넣을 때는 -1. 앞의 `coreLanes`개(4개)가 기본 흐름이고 배경색이 다름
   - `core`: 핵심 경로 순서, 아니면 0. 1부터 연속이어야 함
   - `tag`: `tags`에 정의한 값 중 하나

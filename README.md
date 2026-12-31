@@ -11,7 +11,7 @@
 |---|---|---|
 | [VLA와 WAM](papers/vla-wam.md) | 90편 | 2026-12-31 |
 | [Quantization](papers/quantization.md) | 93편 | 2026-12-31 |
-| [MARL](papers/marl.md) | 51편 | 2026-12-31 |
+| [MARL](papers/marl.md) | 88편 | 2026-12-31 |
 <!-- /LIST -->
 
 ## 보는 법
