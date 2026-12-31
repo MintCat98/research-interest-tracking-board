@@ -20,13 +20,13 @@ p{margin:0;max-width:44em}a{color:inherit}.lead{font-size:17px;color:var(--mute)
 </style><script>try{const m=localStorage.getItem("mode");if(/^(light|dark)$/.test(m))document.documentElement.dataset.mode=m}catch{}</script></head><body>
 <style>
 [hidden]{display:none!important}
-.tabs{display:flex;gap:24px}.tabs button{font:700 17px/1.2 inherit;font-family:inherit;height:52px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
+.tabs{display:flex;gap:24px}.tabs button{font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;height:52px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer}
 .tabs [aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
 header{padding-block:32px 8px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}header>div{flex:1 1 300px}
-#mode{flex:none;font:600 15px/1.2 inherit;font-family:inherit;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+#mode{flex:none;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 .bar{position:sticky;top:0;z-index:9;background:var(--bg);padding-block:8px}
 .bar .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
-.seg{display:flex;gap:8px;flex:none}.seg button{font:600 15px/1.2 inherit;font-family:inherit;height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+.seg{display:flex;gap:8px;flex:none}.seg button{font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 .seg [aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 #info{flex:1 1 320px;min-height:66px;font-size:14px;line-height:1.55;color:var(--mute);display:flex;flex-direction:column;justify-content:center}
 #info b{color:var(--ink);font-size:15px}
@@ -60,7 +60,7 @@ path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4
 <p class="how">아래로 갈수록 최신 논문이에요. 카드 왼쪽 위 번호는 단계와 순번이고 Q는 quantization이에요. 실선은 뒤 논문이 앞 논문을 직접 쓰거나 비교한 관계예요. 점선은 흐름을 이해하기 쉽게 이은 해석이에요. 위치는 arXiv 번호의 연월을 따라요.</p></div>
 </div>
 <style>
-.pick{display:flex;gap:8px;overflow-x:auto;padding-block:16px 8px}.pick button{flex:none;font:600 15px/1.2 inherit;font-family:inherit;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+.pick{display:flex;gap:8px;overflow-x:auto;padding-block:16px 8px}.pick button{flex:none;font-family:inherit;font-weight:600;font-size:15px;line-height:1.2;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 .pick [aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 .st{padding-block:32px}.st>div:first-child{margin-bottom:16px}
 .st p{color:var(--mute)}.st .q{color:var(--ink);font-weight:600;margin-top:8px}
@@ -69,7 +69,7 @@ path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4
 .c h4{font-size:17px;line-height:1.45;margin:8px 0 4px}.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .st ul{list-style:none;margin:0;padding:0}.st li{padding-block:10px;break-inside:avoid}
 .st li a{font-weight:600}.st li p{font-size:14px;line-height:1.55}
-@media(min-width:860px){.wide ul{columns:2;column-gap:40px}.side{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 40px}.side>div:first-child{margin:0}}
+@media(min-width:860px){.pick{flex-wrap:wrap}.wide ul{columns:2;column-gap:40px}.side{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 40px}.side>div:first-child{margin:0}}
 footer{background:var(--surface);margin-top:40px;padding-block:32px calc(40px + env(safe-area-inset-bottom));font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 footer small{font-size:12px;line-height:1.5;color:var(--mute);flex-basis:100%}
