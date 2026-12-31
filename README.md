@@ -1,6 +1,6 @@
 # VLA and WAM trends
 
-Vision-Language-Action model(VLA), World Action Model(WAM), 그리고 두 계열의 quantization 연구를 시간순 계보와 읽는 순서로 정리한 논문 지도예요. 매월 말 업데이트해요.
+Vision-Language-Action model(VLA), World Action Model(WAM), 그 바탕이 되는 World Model, 두 계열의 quantization과 fault tolerance 연구를 시간순 계보와 읽는 순서로 정리한 논문 지도예요. 매월 말 업데이트해요.
 
 ## 보는 법
 
@@ -12,7 +12,7 @@ Vision-Language-Action model(VLA), World Action Model(WAM), 그리고 두 계열
 ## 논문 목록
 
 <!-- LIST -->
-마지막 업데이트: 2026-12-31, 논문 56편 (⭐는 핵심 학습 경로)
+마지막 업데이트: 2026-12-31, 논문 74편 (⭐는 핵심 학습 경로)
 
 ### 0단계. 지도 그리기
 
@@ -47,6 +47,19 @@ action을 표현하는 방식이 token에서 연속값으로 넓어져요. actio
 - `2-7` [Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success](https://arxiv.org/abs/2502.19645) (2025.02): parallel decoding, action chunking, L1 regression으로 속도와 성공률을 높여요.
 - `2-8` [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734) (2025.03): VLM(System 2)과 DiT(System 1)를 묶은 dual-system이에요.
 
+### World Model 기초
+
+환경을 예측하는 모델로 계획하고 학습하는 방법을 익혀요. 3단계 WAM을 읽기 전에 보면 좋아요. 미래를 pixel로 예측할 때와 latent로 예측할 때 무엇이 달라질까요?
+
+- `W-1` [World Models](https://arxiv.org/abs/1803.10122) (2018.03): 환경을 압축해서 예측하는 모델을 먼저 배우고, 그 모델이 만든 가상 환경에서 agent를 학습해요.
+- `W-2` [Learning Latent Dynamics for Planning from Pixels](https://arxiv.org/abs/1811.04551) (2018.11): pixel에서 latent dynamics를 배우고 latent 공간에서 online planning으로 action을 골라요.
+- `W-3` [Dream to Control: Learning Behaviors by Latent Imagination](https://arxiv.org/abs/1912.01603) (2019.12): world model이 상상한 latent 궤적 위에서 value의 gradient로 policy를 학습해요.
+- `W-4` [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) (2022.06): Dreamer를 실제 로봇 4대에 적용해 simulator 없이 online으로 학습해요.
+- `W-5` [Mastering Diverse Domains through World Models](https://arxiv.org/abs/2301.04104) (2023.01): 하나의 설정으로 150개가 넘는 task를 학습해요.
+- `W-6` [TD-MPC2: Scalable, Robust World Models for Continuous Control](https://arxiv.org/abs/2310.16828) (2023.10): decoder가 없는 latent world model 안에서 궤적을 최적화해요. MPC와 RL을 잇는 대표 방법이에요.
+- `W-7` [Cosmos World Foundation Model Platform for Physical AI](https://arxiv.org/abs/2501.03575) (2025.01): 대규모 video로 world foundation model을 학습하고 목적에 맞게 post-training해요.
+- `W-8` [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985) (2025.06): pixel 대신 representation을 예측해요. 로봇 video로 post-training한 모델은 planning에도 써요.
+
 ### 3단계. WAM 계보
 
 처음에는 video를 먼저 만들었고 이후에는 video와 action을 함께 만들어요. 각 모델에서 action token은 미래 video token을 볼 수 있을까요?
@@ -58,6 +71,8 @@ action을 표현하는 방식이 token에서 연속값으로 넓어져요. actio
 - `3-5` [Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning](https://arxiv.org/abs/2601.16163) (2026.01): action, state, value를 latent frame으로 넣어 구조를 그대로 두고 학습해요.
 - `3-6` [Causal World Modeling for Robot Control](https://arxiv.org/abs/2601.21998) (2026.01): video와 action token을 하나의 autoregressive sequence에 번갈아 넣어요.
 - ⭐ `3-7` [World Action Models are Zero-shot Policies](https://arxiv.org/abs/2602.15922) (2026.02): 14B autoregressive video diffusion을 7Hz closed-loop로 돌려요.
+- `3-8` [Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation](https://arxiv.org/abs/2312.13139) (2023.12): video 예측으로 pre-training한 GPT 구조에서 미래 image와 action을 함께 예측해요.
+- `3-9` [Prediction with Action: Visual Policy Learning via Joint Denoising Process](https://arxiv.org/abs/2411.18179) (2024.11): DiT 하나로 미래 image와 action을 함께 denoising해요.
 
 ### 4단계. 비교와 논쟁
 
@@ -91,6 +106,19 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 - `Q-15` [Predict Before You Deploy: Offline Prediction of Quantization-Induced Task Degradation for World Action Models](https://arxiv.org/abs/2609.19441) (2026.09): quantization으로 task 성능이 얼마나 떨어질지 offline에서 예측해요.
 - ⭐ `Q-16` [Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models](https://arxiv.org/abs/2611.25614) (2026.11): action 경로를 보호해도 남는 오차는 손상된 미래 latent에서 온다고 보고 그 latent를 보존해요.
 - `Q-17` [Quantization for Action, Execution for Deployment: Joint Precision and Execution Selection for World Action Models](https://arxiv.org/abs/2611.30195) (2026.11): bit 배분과 실행 방식을 함께 골라서 배포해요.
+
+### Fault tolerance 트랙
+
+실패 감지(F-1~F-4), 관절 고장 적응(F-5, F-6), 실패 복구(F-7, F-8)로 나눠 읽어요. 관절 고장과 작업 실패는 원인이 달라서 대응도 달라요. 실패를 일찍 감지해도 복구하지 못하는 상황은 언제일까요?
+
+- `F-1` [Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress](https://arxiv.org/abs/2410.04640) (2024.10): 실패를 불안정한 action과 진행 정체로 나누고 서로 다른 detector로 찾아요.
+- `F-2` [SAFE: Multitask Failure Detection for Vision-Language-Action Models](https://arxiv.org/abs/2506.09937) (2025.06): VLA 내부 feature로 실패 가능성을 예측하고 처음 보는 task에서도 실패를 찾아요.
+- `F-3` [Foresight: Failure Detection for Long-Horizon Robotic Manipulation with Action-Conditioned World Model Latents](https://arxiv.org/abs/2606.23085) (2026.06): world model의 latent로 긴 작업의 실패를 찾아요. policy 내부를 보지 않아도 돼요.
+- `F-4` [RESCUE: Is This Alarm Worth Acting On? Counterfactual Evaluation of VLA Runtime Monitors](https://arxiv.org/abs/2610.13516) (2026.10): 경보가 실제 복구에 도움이 되는지 평가해요. 감지 점수가 좋아도 개입 비용이 줄지는 않았다고 보고해요.
+- `F-5` [Uncovering Vulnerability of Vision-Language-Action Models under Joint-Level Physical Faults](https://arxiv.org/abs/2606.10501) (2026.06): 관절 움직임으로 고장 상태를 추정하고 VLA는 고정한 채 action을 보정해요.
+- `F-6` [CAPABLE: Capability-Aware Policy Adaptation via Behavioral Latent Encoding](https://arxiv.org/abs/2610.11971) (2026.10): 관절마다 남은 능력을 online으로 추정해요. 학습에서 뺀 관절이 고장 났을 때 성공률이 24.8%에서 59.3%로 올라요.
+- `F-7` [FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation](https://arxiv.org/abs/2608.26645) (2026.08): 작은 이탈은 다시 시도하고 큰 실패는 reset skill로 환경을 되돌린 뒤 이어가요.
+- `F-8` [Future Anchored Verification and Online Recovery for World Action Models](https://arxiv.org/abs/2610.06280) (2026.10): WAM이 예측한 미래와 실제 관측을 비교해 이탈을 찾고 복구해요. LIBERO-Plus 성공률은 72.60%에서 72.98%로 소폭 올라요.
 
 ### 5단계. 최신 WAM
 

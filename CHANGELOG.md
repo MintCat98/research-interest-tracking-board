@@ -13,3 +13,11 @@
 - 페이지를 지도 보기와 설명 보기 탭으로 분리. 설명은 단계별로 골라 볼 수 있음
 - 그래프 설명 문단을 legend로 교체
 - 제목을 "VLA & WAM 발전 흐름"으로 변경, header를 별도 영역으로 분리, 내용이 짧아도 footer가 화면 아래에 오도록 수정
+- World Model 트랙(W) 추가, 8편: World Models, PlaNet, Dreamer, DayDreamer, DreamerV3, TD-MPC2, Cosmos WFM, V-JEPA 2. WAM이 미래를 예측하는 방식의 출발점과 backbone을 잇기 위해 선정
+- WAM 초기 논문 2편 추가: GR-1, PAD. 미래 image와 action을 함께 예측하는 구조의 초기 사례
+- Fault tolerance 트랙(F) 추가, 8편: Sentinel, SAFE, Foresight, RESCUE(감지), J-PARC, CAPABLE(관절 고장), FLARE, FAVOR(복구)
+- 보류: LIBERO-Recover(2609.05178). 저자 목록이 출처마다 다르고 소속을 논문 밖에서 확인하지 못함
+- 제외: Health-Conditioned VLA(2605.16056). 관절 상태를 미리 알아야 하며 J-PARC, CAPABLE과 역할이 겹침
+- 제외: UniSim(2310.06114). video 기반 world model의 역할이 Cosmos WFM과 겹침
+- 관계 변경: UWM의 앞 논문을 VPP에서 PAD로 변경. joint denoising의 흐름에 더 가까움
+- 지도가 화면보다 넓으면 연도는 고정하고 지도만 좌우로 이동. 마우스 좌우 스크롤과 좌우 버튼을 지원

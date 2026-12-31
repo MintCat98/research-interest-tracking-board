@@ -11,7 +11,7 @@
 
 ## 절차
 
-1. `data.js`의 `updated` 이후에 나온 논문을 트랙별로 검색: VLA, WAM, VLA quantization, WAM quantization, VLA와 WAM 비교, safe control, 리뷰 논문
+1. `data.js`의 `updated` 이후에 나온 논문을 트랙별로 검색: VLA, WAM, World Model, VLA quantization, WAM quantization, VLA와 WAM 비교, fault tolerance(실패 감지, 관절 고장, 복구), safe control, 리뷰 논문
 2. 후보마다 arXiv 초록 페이지를 열어 ID, 제목, 제출일, 핵심 주장을 확인. 확인하지 못한 논문은 넣지 않음. 저자는 `CRITERIA.md`의 "저자 검증"에 따라 확인
 3. `CRITERIA.md`를 읽고 그 기준으로 선정. 한 달에 5~10편을 추가하고, 좋은 후보가 적으면 적게 추가
 4. `papers`와 `edges`를 추가하고 `updated`를 실행일로 변경
@@ -23,12 +23,12 @@
 
 - `papers`
   - `id`: arXiv ID, `name`: 카드용 짧은 이름, `title`: arXiv의 전체 제목
-  - `code`: 단계-순번. 새 논문은 해당 단계의 마지막 번호 다음을 사용하고, 기존 번호는 바꾸지 않음
+  - `code`: 단계-순번. 트랙은 W(World Model), Q(quantization), F(fault tolerance)를 사용. 새 논문은 해당 단계의 마지막 번호 다음을 사용하고, 기존 번호는 바꾸지 않음
   - `lane`: `lanes`의 index, 목록에만 넣을 때는 -1
   - `core`: 핵심 경로 순서, 아니면 0. 1부터 연속이어야 함
-  - `tag`: Quantization lane에서만 사용. VLA 또는 WAM
+  - `tag`: Quantization lane은 VLA 또는 WAM, Fault tolerance lane은 감지, 고장, 복구 중 하나
   - `why`: 선정 이유. `CRITERIA.md` 2번의 값을 하나 이상 사용
-  - `authors`: 저자 검증 결과. `{"lead":"확인한 저자","affil":"소속","source":"논문 밖 출처 URL"}`. 2026-12에 넣은 논문은 재검토 때 채움
+  - `authors`: 저자 검증 결과. `{"lead":"확인한 저자","affil":"소속","source":"논문 밖 출처 URL"}`. 처음 넣은 56편은 재검토 때 채움
   - `added`: 추가한 달(YYYY-MM). 이번 달 추가분에 NEW가 붙음
 - `edges`
   - `direct: true`: 뒤 논문이 앞 논문의 방법이나 모델을 직접 쓰거나 비교했다고 원문에서 확인한 경우만
