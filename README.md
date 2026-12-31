@@ -22,7 +22,7 @@ Vision-Language-Action model(VLA), World Action Model(WAM), 그리고 두 계열
 - `0-3` [World Action Models: A Survey](https://arxiv.org/abs/2606.20781) (2026.06): substrate, backbone, action coupling, deployment로 WAM을 나눠 설명해요.
 - `0-4` [World-Action Models for Robot Learning and Control: A Survey](https://arxiv.org/abs/2609.16074) (2026.09): 로보틱스 관점에서 WAM을 정리한 리뷰예요.
 - `0-5` [World Action Models: The Next Frontier in Embodied AI](https://arxiv.org/abs/2605.12090) (2026.05): 미래 state와 action의 joint distribution으로 WAM을 정의해요.
-- `0-6` [An Anatomy of Vision-Language-Action Models](https://arxiv.org/abs/2512.11362) (2025.12): module, milestone, challenge 순서로 VLA를 해부해요.
+- `0-6` [An Anatomy of Vision-Language-Action Models](https://arxiv.org/abs/2512.11362) (2025.12): module, milestone, challenge 순서로 VLA를 살펴봐요.
 
 ### 1단계. 공통 도구
 
@@ -37,7 +37,7 @@ VLA와 WAM이 함께 쓰는 부품을 익혀요. action chunk를 regression 대�
 
 action을 표현하는 방식이 token에서 연속값으로 넓어져요. action expert의 gradient가 VLM backbone으로 흐르면 무엇이 나빠질까요?
 
-- `2-1` [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/abs/2307.15818) (2023.07): action을 text token으로 바꿔 VLM과 함께 학습해요. VLA라는 이름이 여기서 출발했어요.
+- `2-1` [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/abs/2307.15818) (2023.07): action을 text token으로 바꿔 VLM과 함께 학습해요. VLA라는 이름이 여기서 나왔어요.
 - ⭐ `2-2` [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) (2024.06): action 차원마다 256 bin으로 나눠 LLM token으로 예측해요.
 - `2-3` [FAST: Efficient Action Tokenization for Vision-Language-Action Models](https://arxiv.org/abs/2501.09747) (2025.01): DCT로 고주파 action을 압축해서 token으로 만들어요.
 - ⭐ `2-4` [π0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) (2024.10): VLM 옆에 flow matching action expert를 붙여요.
@@ -48,23 +48,23 @@ action을 표현하는 방식이 token에서 연속값으로 넓어져요. actio
 
 ### 3단계. WAM 계보
 
-video를 먼저 만들던 방식이 video와 action을 함께 만드는 방식으로 바뀌어요. 각 모델에서 action token은 미래 video token을 볼 수 있을까요?
+처음에는 video를 먼저 만들었고 이후에는 video와 action을 함께 만들어요. 각 모델에서 action token은 미래 video token을 볼 수 있을까요?
 
 - `3-1` [Learning Universal Policies via Text-Guided Video Generation](https://arxiv.org/abs/2302.00111) (2023.02): video를 먼저 생성하고 inverse dynamics로 action을 뽑아요.
 - `3-2` [Video Prediction Policy](https://arxiv.org/abs/2412.14803) (2024.12): video diffusion의 내부 representation을 policy의 조건으로 써요.
-- ⭐ `3-3` [Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets](https://arxiv.org/abs/2504.02792) (2025.04): video와 action에 서로 독립적인 diffusion timestep을 줘요.
-- `3-4` [Unified Video Action Model](https://arxiv.org/abs/2503.00200) (2025.03): joint latent를 공유하고 decoding은 나눠서, inference에서 video 생성을 건너뛰어요.
+- ⭐ `3-3` [Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets](https://arxiv.org/abs/2504.02792) (2025.04): video와 action에 독립적인 diffusion timestep을 각각 줘요.
+- `3-4` [Unified Video Action Model](https://arxiv.org/abs/2503.00200) (2025.03): joint latent를 공유하고 decoding은 나눠요. 그래서 inference에서 video 생성을 건너뛰어요.
 - `3-5` [Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning](https://arxiv.org/abs/2601.16163) (2026.01): action, state, value를 latent frame으로 넣어 구조를 그대로 두고 학습해요.
 - `3-6` [Causal World Modeling for Robot Control](https://arxiv.org/abs/2601.21998) (2026.01): video와 action token을 하나의 autoregressive sequence에 번갈아 넣어요.
 - ⭐ `3-7` [World Action Models are Zero-shot Policies](https://arxiv.org/abs/2602.15922) (2026.02): 14B autoregressive video diffusion을 7Hz closed-loop로 돌려요.
 
 ### 4단계. 비교와 논쟁
 
-두 계열이 맞붙는 지점을 실험 결과로 확인해요. test time에 미래를 생성해야 하는 조건은 무엇일까요?
+두 계열의 차이와 쟁점을 실험 결과로 확인해요. test time에 미래를 생성해야 하는 조건은 무엇일까요?
 
 - ⭐ `4-1` [Fast-WAM: Do World Action Models Need Test-time Future Imagination?](https://arxiv.org/abs/2603.16666) (2026.03): video는 학습할 때만 쓰고 inference에서는 미래 생성을 건너뛰어요.
 - `4-2` [Faster-WAM: Efficient Inference-Time Future Conditioning](https://arxiv.org/abs/2608.04404) (2026.08): 미래 표현을 한 번만 계산해서 다시 써요. distribution shift에서 유용하다고 주장해요.
-- ⭐ `4-3` [What Matters in Designing World Action Models: An Empirical Study](https://arxiv.org/abs/2609.24048) (2026.09): causal 구조, latent, objective를 통제해서 비교해요. ID와 OOD에서 효과가 갈려요.
+- ⭐ `4-3` [What Matters in Designing World Action Models: An Empirical Study](https://arxiv.org/abs/2609.24048) (2026.09): causal 구조, latent, objective를 통제해서 비교해요. ID와 OOD에서 효과가 달라요.
 - `4-4` [Do World Action Models Generalize Better than VLAs? A Robustness Study](https://arxiv.org/abs/2603.22078) (2026.03): 교란 조건에서 VLA, WAM, hybrid의 robustness를 비교해요.
 - `4-5` [Imagination Needs the Right History](https://arxiv.org/abs/2611.37173) (2026.11): 실측 latency까지 반영하면 VLA가 더 정확하다고 보고해요.
 - `4-6` [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) (2026.12): 같은 action expert와 데이터로 비교해요. video loss를 더하면 순위가 뒤집혀요.
@@ -88,12 +88,12 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 - `Q-13` [QuantWAMs: Calibrating at the Right Granularity for World Action Models](https://arxiv.org/abs/2607.28405) (2026.07): 모델 구조, rollout 분포, task 목적에 맞춰 WAM을 calibration해요.
 - ⭐ `Q-14` [Q-WAM: 4-Bit Quantization of World Action Models with Action-Subspace Protection](https://arxiv.org/abs/2609.33269) (2026.09): rounding 오차가 최종 action에 주는 영향을 Gramian으로 재고 민감한 방향을 보호해요.
 - `Q-15` [Predict Before You Deploy: Offline Prediction of Quantization-Induced Task Degradation for World Action Models](https://arxiv.org/abs/2609.19441) (2026.09): quantization으로 task 성능이 얼마나 떨어질지 offline에서 예측해요.
-- ⭐ `Q-16` [Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models](https://arxiv.org/abs/2611.25614) (2026.11): action 경로를 보호해도 남는 오차는 손상된 미래 latent에서 온다고 보고, 그 latent를 지켜요.
+- ⭐ `Q-16` [Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models](https://arxiv.org/abs/2611.25614) (2026.11): action 경로를 보호해도 남는 오차는 손상된 미래 latent에서 온다고 보고 그 latent를 보존해요.
 - `Q-17` [Quantization for Action, Execution for Deployment: Joint Precision and Execution Selection for World Action Models](https://arxiv.org/abs/2611.30195) (2026.11): bit 배분과 실행 방식을 함께 골라서 배포해요.
 
 ### 5단계. 최신 WAM
 
-가장 최근의 흐름이에요. 새 논문이 줄기로 자리 잡으면 3단계나 4단계로 옮겨요.
+가장 최근의 흐름이에요. 새 논문이 계보에서 차지하는 위치가 분명해지면 3단계나 4단계로 옮겨요.
 
 - `5-1` [OpenWAM: An Open Framework for Composable World-Action Models](https://arxiv.org/abs/2610.07922) (2026.10): 구성 요소를 조합할 수 있는 공개 framework예요.
 - `5-2` [A Simple World Action Model](https://arxiv.org/abs/2612.07966) (2026.12): frozen visual feature에서 L1 loss만으로 action을 바로 regression해요.
@@ -107,5 +107,5 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 - `6-1` [VLSA: VLA Models with Plug-and-Play Safety Constraint Layer](https://arxiv.org/abs/2512.11891) (2025.12): CBF 기반 safety layer를 기존 VLA에 붙여요.
 - `6-2` [SafeDojo: Safe Reinforcement Learning for VLA via Interactive World Model](https://arxiv.org/abs/2606.20698) (2026.06): world model 안에서 VLA를 safe RL로 학습해요.
 - `6-3` [Detecting Is Not Choosing: What a World Model Needs to Keep a VLA Policy Safe](https://arxiv.org/abs/2611.29553) (2026.11): lookahead safety filter에 어떤 world model이 필요한지 분석해요.
-- `6-4` [Noise-Space Safety Corrector for Vision-Language-Action Models](https://arxiv.org/abs/2612.03665) (2026.12): action 하나하나에 safety를 강제하면 deadlock이 생기고 성능이 떨어질 수 있다고 짚어요.
+- `6-4` [Noise-Space Safety Corrector for Vision-Language-Action Models](https://arxiv.org/abs/2612.03665) (2026.12): action 하나하나에 safety를 강제하면 deadlock이 생기고 성능이 떨어질 수 있다고 지적해요.
 <!-- /LIST -->
