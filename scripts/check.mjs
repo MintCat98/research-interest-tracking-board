@@ -16,12 +16,14 @@ for (const p of D.papers) {
   if (!p.title || !p.note || !/^\d{4}-\d{2}$/.test(p.added)) err.push(`필드 누락: ${p.id}`);
   if (/[<>]/.test(p.title + p.name + p.note)) err.push(`HTML 문자 포함: ${p.id}`);
 }
+for (const p of D.papers) if (!/요\.$/.test(p.note)) err.push(`해요체 확인: ${p.id}`);
+for (const e of D.edges) if (!/요$/.test(e.rel)) err.push(`해요체 확인: ${e.from} -> ${e.to}`);
 const core = D.papers.filter(p => p.core).map(p => p.core).sort((a, b) => a - b);
 core.forEach((c, i) => { if (c !== i + 1) err.push(`핵심 순서가 연속이 아님: ${c}`); });
 const on = new Set(D.papers.filter(p => p.lane >= 0).map(p => p.id));
 for (const e of D.edges) if (!on.has(e.from) || !on.has(e.to) || !e.rel) err.push(`edge 오류: ${e.from} -> ${e.to}`);
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
-const list = D.stages.map(s => `### ${s.key === 'Q' ? '' : s.key + '단계. '}${s.title}\n\n${s.note}\n\n` +
+const list = D.stages.map(s => `### ${s.key === 'Q' ? '' : s.key + '단계. '}${s.title}\n\n${s.note}${s.q ? ` ${s.q}` : ''}\n\n` +
   D.papers.filter(p => p.code.split('-')[0] === s.key).map(p =>
     `- ${p.core ? '⭐ ' : ''}\`${p.code}\` [${p.title}](https://arxiv.org/abs/${p.id}) (20${p.id.slice(0, 2)}.${p.id.slice(2, 4)}): ${p.note}`).join('\n')).join('\n\n');
 const f = new URL('README.md', root), md = fs.readFileSync(f, 'utf8');

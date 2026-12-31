@@ -1,68 +1,74 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VLA와 WAM 논문 지도</title>
-<meta name="claude:search" content="Interactive paper map and reading roadmap for Vision-Language-Action models, World Action Models and their quantization, in Korean. Papers sit on a vertical timeline in six tracks with lineage arrows; each card links to arXiv, and a second view shows the core reading path. Also a literature map, citation graph, study roadmap.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<meta name="claude:search" content="Interactive paper map and reading roadmap for Vision-Language-Action models, World Action Models and their quantization, in Korean. Papers sit on a vertical timeline in six tracks with lineage arrows; each card links to arXiv, and a second view shows the core reading path. Clean white, text-first look with borderless cards. Also a literature map, citation graph, study roadmap.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272b);--lane:light-dark(#e6eaed,#1c2024);--ink:light-dark(#111417,#eef1f3);--mute:light-dark(#4b545c,#a8b2ba);--line:light-dark(#59646d,#8a959e);--red:light-dark(#d01d11,#ff6456);--q:light-dark(#111417,#eef1f3);--qi:light-dark(#fff,#111417)}
+/* accent를 바꾸려면 --primary와 --on-primary만 고쳐요 */
+:root{color-scheme:light dark;--primary:light-dark(#d01d11,#ff7a6e);--on-primary:light-dark(#fff,#191f28);--bg:light-dark(#fff,#1b1718);--surface:light-dark(#f2f4f6,#262021);--card:light-dark(#fff,#362e2f);--ink:light-dark(#191f28,#f2f4f6);--mute:light-dark(#4e5968,#b0b8c1);--line:light-dark(#8b95a1,#8d8587)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
-h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0 0 10px;font-weight:700}
-h2{font-size:26px;line-height:1.2;margin:0 0 6px}h3{font-size:18px;margin:0 0 4px}
-p{margin:0;max-width:44em}a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;padding-top:env(safe-area-inset-top)}
+.w{max-width:1240px;margin:auto;padding-left:max(16px,2.5vw,env(safe-area-inset-left));padding-right:max(16px,2.5vw,env(safe-area-inset-right))}
+h1{font-size:32px;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}h3{font-size:22px;line-height:1.4;margin:0 0 4px}
+p{margin:0;max-width:44em}a{color:inherit}.lead{font-size:17px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.new{color:var(--primary);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{padding-block:32px 18px}
-.bar{position:sticky;top:0;z-index:9;background:var(--bg);padding-block:10px}
-.bar .w{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-.seg{display:flex;flex:none}.seg button{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
-.seg button+button{border-left:0}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+header{padding-block:40px 16px}
+.bar{position:sticky;top:0;z-index:9;background:var(--bg);padding-block:8px}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.seg{display:flex;gap:8px;flex:none}.seg button{font:600 15px/1.2 inherit;font-family:inherit;height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+.seg [aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 #info{flex:1 1 320px;min-height:66px;font-size:14px;line-height:1.55;color:var(--mute);display:flex;flex-direction:column;justify-content:center}
 #info b{color:var(--ink);font-size:15px}
-.scroll{overflow-x:auto;padding-bottom:8px}
-#board{position:relative;display:grid;grid-template-columns:50px repeat(6,minmax(110px,1fr));column-gap:36px;row-gap:34px;padding:0 36px 24px 0;min-width:982px}
+.scroll{overflow-x:auto;padding-block:8px}
+#board{position:relative;display:grid;grid-template-columns:52px repeat(6,minmax(112px,1fr));column-gap:36px;row-gap:34px;padding:0 36px 20px 0;min-width:994px}
 #board svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.band{background:var(--lane);margin-inline:-8px}
-.lh{z-index:2;font-weight:700;font-size:15px;line-height:1.25;padding:12px 0 0;text-align:center}
-.per{z-index:2;font-weight:700;font-size:15px;line-height:1.2;padding-top:4px;text-align:right}.per small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.band{background:var(--surface);margin-inline:-8px;margin-bottom:-20px;border-radius:16px}
+.lh{z-index:2;font-weight:700;font-size:15px;line-height:1.3;padding:16px 0 0;text-align:center}
+.per{z-index:4;position:sticky;left:0;background:var(--bg);font-weight:700;font-size:15px;line-height:1.3;padding-top:4px}.per small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
 .cell{z-index:2;display:flex;flex-direction:column;gap:16px;pointer-events:none}
-.n{pointer-events:auto;display:block;background:var(--panel);text-decoration:none;padding:7px 9px 8px;min-height:58px;border:2px solid transparent;font-weight:600;font-size:14px;line-height:1.25;transition:opacity .15s}
-.n small{display:flex;justify-content:space-between;gap:4px;font-size:13px;font-weight:500;color:var(--mute);margin-bottom:2px}
-.n.q{background:var(--q);color:var(--qi)}.n.q small{color:inherit;opacity:.78}
-.n.core{border-color:var(--red)}
-.new{color:var(--red);font-weight:700}.n.q .new{color:light-dark(#ff6456,#d01d11)}
-.n:hover{text-decoration:underline}
-.n i{display:none;font-style:normal;background:var(--red);color:light-dark(#fff,#111417);font-weight:700;padding:0 6px}
-.route .n.core i{display:block}
-.dim .n:not(.on){opacity:.22}
+.n{pointer-events:auto;display:block;background:var(--card);border-radius:12px;text-decoration:none;padding:8px 10px;min-height:60px;font-weight:600;font-size:14px;line-height:1.3}
+.n small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 4px;font-size:13px;line-height:1.4;font-weight:500;color:var(--mute);margin-bottom:2px}
+.n:hover{text-decoration:underline;text-underline-offset:3px}
+.k{font-style:normal;font-weight:700;font-size:13px;line-height:1.4;background:var(--primary);color:var(--on-primary);border-radius:8px;padding:0 6px;white-space:nowrap}
+.dim .n:not(.on){opacity:.25}
 path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4}
-.dim path.e{opacity:.1}.dim path.e.on{opacity:1;stroke:var(--red);stroke-width:2.5}
+.dim path.e{opacity:.12}.dim path.e.on{opacity:1;stroke:var(--primary);stroke-width:2.5}
+.how{font-size:14px;color:var(--mute);padding-block:12px 56px;max-width:64em}
+@media(max-width:700px){.bar{position:static}#info{flex-basis:100%;min-height:0}}
 </style>
-<header class="w"><h1>VLA와 WAM 논문 지도</h1>
-<p>아래로 갈수록 최신이고, 카드를 누르면 arXiv로 이동합니다. 카드의 번호는 읽는 순서(단계-순번)이며, 빨간 테두리가 핵심 논문입니다. Q는 quantization 트랙입니다. 마지막 업데이트: <span id="upd"></span></p></header>
-<div class="bar"><div class="w"><div class="seg" role="group" aria-label="보기 전환"><button id="m0" aria-pressed="true">기술 계보</button><button id="m1" aria-pressed="false">핵심 학습 경로</button></div>
+<header class="w"><h1>VLA와 WAM 논문, 순서대로 쉽게 읽어요</h1>
+<p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></header>
+<main>
+<div class="bar"><div class="w"><div class="seg" role="group" aria-label="그래프 보기"><button id="m0" aria-pressed="true">기술 계보 보기</button><button id="m1" aria-pressed="false">핵심 경로 보기</button></div>
 <div id="info" aria-live="polite"></div></div></div>
 <div class="w"><div class="scroll" tabindex="0" role="region" aria-label="논문 계보 그래프"><div id="board"></div></div>
-<p style="font-size:14px;color:var(--mute);padding-block:10px 40px;max-width:60em">실선: 뒤 논문이 앞 논문의 방법이나 모델을 직접 쓰거나 비교한 관계. 점선: 개념 흐름을 잇기 위해 붙인 해석. 세로 위치는 arXiv 번호의 연월 기준이고, 같은 분기 안의 간격은 의미가 없습니다.</p></div>
+<p class="how">아래로 갈수록 최신 논문이에요. 카드 왼쪽 위 번호는 단계와 순번이고, Q는 quantization이에요. 실선은 뒤 논문이 앞 논문을 직접 쓰거나 비교한 관계이고, 점선은 흐름을 이해하기 쉽게 이은 해석이에요. 위치는 arXiv 번호의 연월을 따라요.</p></div>
 <style>
-#list{background:var(--panel);padding-block:44px 60px}
-.st{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 36px;padding-block:24px;border-top:2px solid var(--ink)}
-.st p{font-size:15px;color:var(--mute)}
-.st ul{list-style:none;margin:0;padding:0}.st li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding-block:8px}
-.st li>span{font-weight:700;font-variant-numeric:tabular-nums}.st li.c>span{color:var(--red)}
-.st li a{font-weight:600}.st li div{font-size:15px;line-height:1.55}
-@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+.st{padding-block:32px}.st>div:first-child{margin-bottom:16px}
+.st p{color:var(--mute)}.st .q{color:var(--ink);font-weight:600;margin-top:8px}
+.cs{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.c{flex:1 1 300px;background:var(--surface);border-radius:16px;padding:20px}
+.c h4{font-size:17px;line-height:1.45;margin:8px 0 4px}.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.st ul{list-style:none;margin:0;padding:0}.st li{padding-block:10px;break-inside:avoid}
+.st li a{font-weight:600}.st li p{font-size:14px;line-height:1.55}
+@media(min-width:860px){.wide ul{columns:2;column-gap:40px}.side{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 40px}.side>div:first-child{margin:0}}
+footer{background:var(--surface);margin-top:40px;padding-block:32px calc(40px + env(safe-area-inset-bottom));font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+footer small{font-size:12px;line-height:1.5;color:var(--mute);flex-basis:100%}
 </style>
-<section id="list"><div class="w"><h2>읽는 순서대로 보기</h2><p style="margin-bottom:22px">번호가 빨간 논문만 읽어도 줄기가 이어집니다. 단계마다 확인 질문에 답할 수 있으면 다음으로 넘어가세요.</p><div id="stages"></div></div></section>
+<section class="w"><h2>핵심 논문만 읽어도 흐름이 이어져요</h2><p class="lead">단계마다 질문에 답해 보고 다음으로 넘어가요.</p><div id="stages"></div></section>
+</main>
+<footer><div class="w"><div><b>VLA와 WAM 논문 지도</b><br><span id="upd"></span>에 업데이트했어요</div><a href="https://github.com/MintCat98/VLA-and-WAM-trends" target="_blank" rel="noopener">GitHub에서 데이터 보기</a><small>논문을 고른 기준과 점선 관계는 편집자의 해석이에요. 설명은 대체로 초록을 보고 썼으니, 인용하기 전에 원문을 확인해요.</small></div></footer>
 <script src="data.js"></script>
 <script>{
 const D=globalThis.DATA,N=D.papers.map(p=>[p.id,p.name,p.code,p.lane,p.core,p.title,p.note,p.tag,p.added]),E=D.edges.map(e=>[e.from,e.to,e.rel,e.direct]);
-const L=D.lanes,S=D.stages.map(s=>[s.key,s.title,s.note]);
+const L=D.lanes,S=D.stages;
 // 구간: 2024년까지 연 단위, 2025년 반기, 2026년부터 분기
 const pk=id=>{const y=+id.slice(0,2),m=+id.slice(2,4);return y<25?[y,0]:y==25?[y,m<7?1:2]:[y,Math.ceil(m/3)]};
 const PK=[...new Map(N.filter(n=>n[3]>=0).map(n=>{const k=pk(n[0]);return[k[0]*10+k[1],k]})).entries()].sort((a,b)=>a[0]-b[0]);
@@ -71,11 +77,13 @@ const per=id=>{const k=pk(id);return PK.findIndex(x=>x[0]==k[0]*10+k[1])};
 const isNew=n=>n[8]!=D.baseline&&n[8]==D.updated.slice(0,7);
 const M=Object.fromEntries(N.map(n=>[n[0],n])),$=i=>document.getElementById(i),B=$('board'),G=N.filter(n=>n[3]>=0).sort((a,b)=>a[0]<b[0]?-1:1);
 const ym=id=>'20'+id.slice(0,2)+'.'+id.slice(2,4);
-$('stages').innerHTML=S.map(s=>`<div class="st"><div><h3>${s[0]=='Q'?'':s[0]+'단계. '}${s[1]}</h3><p>${s[2]}</p></div><ul>${N.filter(n=>n[2].split('-')[0]==s[0]).map(n=>`<li${n[4]?' class="c"':''}><span>${n[2]}</span><div><a href="https://arxiv.org/abs/${n[0]}" target="_blank" rel="noopener">${n[5]}</a> (${ym(n[0])})${isNew(n)?' <b class="new">NEW</b>':''}<br>${n[6]}</div></li>`).join('')}</ul></div>`).join('');
-$('upd').textContent=D.updated;let h='';
+const url=n=>`href="https://arxiv.org/abs/${n[0]}" target="_blank" rel="noopener"`,nw=n=>isNew(n)?'<b class="new">NEW</b>':'';
+$('stages').innerHTML=S.map(s=>{const a=N.filter(n=>n[2].split('-')[0]==s.key),c=a.filter(n=>n[4]),o=a.filter(n=>!n[4]);
+ return`<div class="st ${a.length>6?'wide':'side'}"><div><h3>${s.key=='Q'?'':s.key+'단계. '}${s.title}</h3><p>${s.note}</p>${s.q?`<p class="q">${s.q}</p>`:''}</div><div>${c.length?`<div class="cs">${c.map(n=>`<article class="c"><div class="meta"><span class="k">핵심 ${n[4]}</span><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><h4><a ${url(n)}>${n[5]}</a></h4><p>${n[6]}</p></article>`).join('')}</div>`:''}<ul>${o.map(n=>`<li><div class="meta"><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><a ${url(n)}>${n[5]}</a><p>${n[6]}</p></li>`).join('')}</ul></div></div>`}).join('');
+$('cnt').textContent=N.length;$('upd').textContent=D.updated;let h='';
 L.forEach((l,i)=>h+=`<div class="band" style="grid-column:${i+2};grid-row:1/${P.length+2}"></div><div class="lh" style="grid-column:${i+2};grid-row:1">${l}</div>`);
 P.forEach((p,r)=>{h+=`<div class="per" style="grid-column:1;grid-row:${r+2}">${p[0]}<small>${p[1]}</small></div>`;
- L.forEach((_,i)=>h+=`<div class="cell" style="grid-column:${i+2};grid-row:${r+2}">${G.filter(n=>n[3]==i&&per(n[0])==r).map(n=>`<a class="n${n[4]?' core':''}${i==2?' q':''}" id="n${n[0]}" data-i="${n[0]}" href="https://arxiv.org/abs/${n[0]}" target="_blank" rel="noopener"><small><span>${n[2]}${n[7]?' '+n[7]:''}${isNew(n)?' <b class="new">NEW</b>':''}</span><i>${n[4]}</i></small>${n[1]}</a>`).join('')}</div>`)});
+ L.forEach((_,i)=>h+=`<div class="cell" style="grid-column:${i+2};grid-row:${r+2}">${G.filter(n=>n[3]==i&&per(n[0])==r).map(n=>`<a class="n${n[4]?' core':''}" id="n${n[0]}" data-i="${n[0]}" ${url(n)}><small><span>${n[2]}${n[7]?' '+n[7]:''}</span>${nw(n)}${n[4]?`<span class="k">핵심 ${n[4]}</span>`:''}</small>${n[1]}</a>`).join('')}</div>`)});
 B.innerHTML=h+'<svg aria-hidden="true"></svg>';
 const svg=B.querySelector('svg');let mode=0;
 const core=N.filter(n=>n[4]).sort((a,b)=>a[4]-b[4]),R=core.slice(1).map((n,i)=>[core[i][0],n[0],'',1]);
@@ -96,10 +104,10 @@ function draw(){
    p=`M${f?a.r:a.l} ${ya}H${x1}V${hy}H${x2}V${y}H${f?b.l:b.r}`}
   return`<path class="e${e[3]?'':' d'}${mode?' on':''}" data-a="${e[0]}" data-b="${e[1]}" d="${p}" marker-end="url(#a)"/>`}).join('');
 }
-const base=()=>{B.classList.toggle('route',!!mode);B.classList.toggle('dim',!!mode);
+const base=()=>{B.classList.toggle('dim',!!mode);
  for(const x of B.querySelectorAll('.n'))x.classList.toggle('on',!!mode&&x.classList.contains('core'));
  for(const x of svg.querySelectorAll('.e'))x.classList.toggle('on',!!mode);
- $('info').textContent=mode?D.pathNote:'카드에 마우스를 올리거나 Tab으로 이동하면 앞뒤로 이어지는 논문과 관계가 여기에 나옵니다.'};
+ $('info').textContent=mode?D.pathNote:'카드에 마우스를 올리면 앞뒤로 이어지는 논문을 볼 수 있어요.'};
 function show(id){const n=M[id];
  $('info').innerHTML=`<span><b>${n[1]}</b> (${ym(id)}) ${n[6]}</span>`+(mode?'':`<span>${E.filter(e=>e[1]==id).map(e=>`← ${M[e[0]][1]}: ${e[2]}`).concat(E.filter(e=>e[0]==id).map(e=>`→ ${M[e[1]][1]}`)).join(', ')}</span>`);
  if(mode)return;B.classList.add('dim');const on=new Set([id]);
