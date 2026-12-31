@@ -21,6 +21,8 @@ for (const e of D.edges) if (!/요$/.test(e.rel)) err.push(`해요체 확인: ${
 const WHY = ['foundation', 'method', 'comparison', 'benchmark', 'open', 'survey'];
 for (const p of D.papers) {
   if (!Array.isArray(p.why) || !p.why.some(w => w !== 'open') || p.why.some(w => !WHY.includes(w))) err.push(`선정 이유 확인(CRITERIA.md): ${p.id}`);
+  const a = p.authors;
+  if ((a || p.added !== D.baseline) && !(a?.lead && a?.affil && /^https:\/\//.test(a?.source) && !/^https:\/\/([\w-]+\.)?arxiv\.org\//.test(a.source))) err.push(`저자 검증 확인(CRITERIA.md): ${p.id}`);
   if (p.core && p.added === D.updated.slice(0, 7) && p.added !== D.baseline) err.push(`추가한 달에는 핵심으로 올릴 수 없음: ${p.id}`);
 }
 const core = D.papers.filter(p => p.core).map(p => p.core).sort((a, b) => a - b);

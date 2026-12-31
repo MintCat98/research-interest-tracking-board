@@ -36,7 +36,9 @@ header{padding-block:40px 16px}
 .n small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 4px;font-size:13px;line-height:1.4;font-weight:500;color:var(--mute);margin-bottom:2px}
 .n:hover{text-decoration:underline;text-underline-offset:3px}
 .k{font-style:normal;font-weight:700;font-size:13px;line-height:1.4;background:var(--primary);color:var(--on-primary);border-radius:8px;padding:0 6px;white-space:nowrap}
-.dim .n:not(.on){opacity:.25}
+.dim .n:not(.on){background:none;opacity:.4}
+.dim .n.on{background:var(--ink);color:var(--bg)}.dim .n.cur{background:var(--primary);color:var(--on-primary)}
+.dim .n.on small,.dim .n.on .new{color:inherit}.dim .n.cur .k{background:var(--on-primary);color:var(--primary)}
 path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4}
 .dim path.e{opacity:.12}.dim path.e.on{opacity:1;stroke:var(--primary);stroke-width:2.5}
 .how{font-size:14px;color:var(--mute);padding-block:12px 56px;max-width:64em}
@@ -105,14 +107,14 @@ function draw(){
   return`<path class="e${e[3]?'':' d'}${mode?' on':''}" data-a="${e[0]}" data-b="${e[1]}" d="${p}" marker-end="url(#a)"/>`}).join('');
 }
 const base=()=>{B.classList.toggle('dim',!!mode);
- for(const x of B.querySelectorAll('.n'))x.classList.toggle('on',!!mode&&x.classList.contains('core'));
+ for(const x of B.querySelectorAll('.n')){x.classList.toggle('on',!!mode&&x.classList.contains('core'));x.classList.remove('cur')}
  for(const x of svg.querySelectorAll('.e'))x.classList.toggle('on',!!mode);
  $('info').textContent=mode?D.pathNote:'카드에 마우스를 올리면 앞뒤로 이어지는 논문을 볼 수 있어요.'};
 function show(id){const n=M[id];
  $('info').innerHTML=`<span><b>${n[1]}</b> (${ym(id)}) ${n[6]}</span>`+(mode?'':`<span>${E.filter(e=>e[1]==id).map(e=>`← ${M[e[0]][1]}: ${e[2]}`).concat(E.filter(e=>e[0]==id).map(e=>`→ ${M[e[1]][1]}`)).join(', ')}</span>`);
  if(mode)return;B.classList.add('dim');const on=new Set([id]);
  for(const x of svg.querySelectorAll('.e')){const y=x.dataset.a==id||x.dataset.b==id;x.classList.toggle('on',y);if(y){on.add(x.dataset.a);on.add(x.dataset.b)}}
- for(const x of B.querySelectorAll('.n'))x.classList.toggle('on',on.has(x.dataset.i))}
+ for(const x of B.querySelectorAll('.n')){x.classList.toggle('on',on.has(x.dataset.i));x.classList.toggle('cur',x.dataset.i==id)}}
 for(const x of B.querySelectorAll('.n')){x.addEventListener('mouseenter',()=>show(x.dataset.i));x.addEventListener('focus',()=>show(x.dataset.i));x.addEventListener('mouseleave',base);x.addEventListener('blur',base)}
 [0,1].forEach(k=>$('m'+k).addEventListener('click',()=>{mode=k;[0,1].forEach(j=>$('m'+j).setAttribute('aria-pressed',j==k));draw();base()}));
 const ro=new ResizeObserver(draw);ro.observe(B);draw();base();document.fonts?.ready.then(draw);
