@@ -2,6 +2,32 @@
 
 ## 2026-12
 
+### 허브
+
+- 레포를 관심 주제의 트래킹 허브로 확장. 홈에는 주제 버튼과 업데이트 요약을 두고, 주제마다 지도와 설명 페이지를 제공
+- 홈의 업데이트는 최신순으로 5개씩 펼침. 토글을 열면 추가한 논문을 단계별로 확인할 수 있음
+- 데이터를 `data/` 아래 주제별 파일로 나누고 논문 목록은 `papers/`에 생성
+- accent를 연두색으로 변경. 채우는 색(`#A3DC4F`)과 글자, 선에 쓰는 색(`#44750B`)을 구분
+- 월별 추가 편수의 상한을 없앰. 선정 기준을 충족하면 모두 넣음
+
+### Quantization
+
+- 새 주제, 54편. PTQ, QAT와 1-bit, FP4 학습을 기본 흐름으로 두고 핵심 경로 11편을 지정
+- 관심 트랙 두 개를 둠. World Model과 policy는 quantize한 모델로 계획할 때를, 검증과 제어는 quantization 오차가 있을 때의 보장을 다룸
+- GPTQ, SVDQuant, BitVLA, VLAQuantBench, Q-WAM은 VLA와 WAM 지도에도 있음
+- 정정: 앞서 quantization이 안전 보장에 주는 영향을 직접 다룬 논문을 찾지 못했다고 적었으나 검색 범위를 넓혀 관련 논문을 찾음. Finite-Precision Safe Control은 유한 정밀도 오차가 있는 신경망 제어기의 안전을, MonDEQ Certificate는 weight quantization 뒤의 수렴을 보장함. quantize한 VLA나 WAM의 closed-loop 안전을 증명한 논문은 이번에도 찾지 못함
+- 제외: Where Bits Matter(2602.11882). DINO-WM의 bit 배분을 다루고 QuantWM과 역할이 겹침
+- 제외: quantization이 LLM safety alignment에 주는 영향(2606.29581). 제어의 안전과는 다른 문제임
+
+### MARL
+
+- 새 주제, 51편. value decomposition, policy gradient, self-play를 기본 흐름으로 두고 핵심 경로 10편을 지정
+- 관심 트랙 세 개를 둠. communication과 관측, partner 협력, 확장 연구(World Model, LLM, 로봇, 안전)
+- 제외: Remembering the Markov Property(2507.18333). 같은 연구진의 후속 논문 Dec-POMDP Probing이 더 많은 환경을 다룸
+- 참고: 이름이 같은 MAWAM 논문이 두 편 있음. 지도에는 NVIDIA의 2611.25105를 넣었고 2611.29501은 다음 업데이트에서 검토
+
+### VLA와 WAM
+
 - 첫 버전: VLA, WAM, quantization, 비교 연구, safe control 논문 56편
 - 디자인 정리: Pretendard, 흰 배경과 surface 톤, 테두리 없는 카드, accent 하나로 통일하고 문구를 해요체로 변경
 - `DESIGN.md` 추가, 화면 문구 윤문, push 전 윤문 절차 추가

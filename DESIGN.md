@@ -8,24 +8,27 @@ description: >-
   3-column grids, and formulaic section structures.
 
 colors:
-  # Accent currently used by index.html. Change it here and in --primary together.
-  # Never fall back to blue — it is the AI default. Confirmed by the owner on 2026-12-31.
-  primary: "#D01D11"
-  on-primary: "#FFFFFF"
+  # Light green (연두), chosen by the owner on 2026-12-31. Never fall back to blue — it is the AI default.
+  # primary fills buttons and badges and always takes dark text. It is too light for text or
+  # lines on white, so those use accent. Change these here and in index.html together.
+  primary: "#A3DC4F"
+  on-primary: "#191F28"
+  accent: "#44750B"
   light:
     background: "#FFFFFF"      # 6 — base
     surface: "#F2F4F6"         # 3 — sub-background (also used instead of borders)
-    core: "#FCEBE8"            # accent tint, only behind the four core columns of the map
+    core: "#EDF8DA"            # accent tint, only behind the four core columns of the map
     on-surface: "#191F28"
     on-surface-muted: "#4E5968"
     on-surface-subtle: "#8B95A1"
   dark:
     # Not pure black — tinted toward the accent.
-    primary: "#FF7A6E"
+    primary: "#B4EA6A"
     on-primary: "#191F28"
-    background: "#1B1718"
-    surface: "#262021"
-    core: "#351A19"
+    accent: "#B4EA6A"
+    background: "#171A15"
+    surface: "#20251D"
+    core: "#24350F"
     on-surface: "#F2F4F6"
     on-surface-muted: "#B0B8C1"
     on-surface-subtle: "#7E8794"

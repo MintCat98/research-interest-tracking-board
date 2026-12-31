@@ -1,6 +1,6 @@
 # 논문 선정 기준
 
-이 지도에서 좋은 논문은 성능 수치가 가장 높은 논문이 아니라 분야의 흐름이나 설계 선택을 이해하는 데 도움이 되는 논문이다.
+세 주제(VLA와 WAM, Quantization, MARL)에 똑같이 적용한다. 이 보드에서 좋은 논문은 성능 수치가 가장 높은 논문이 아니라 분야의 흐름이나 설계 선택을 이해하는 데 도움이 되는 논문이다.
 
 ## 1. 필수 조건
 
@@ -8,9 +8,19 @@
 
 - arXiv 초록 페이지에서 ID, 제목, 제출일, 핵심 주장을 확인했다
 - 저자를 검증했다. 방법은 아래 "저자 검증"을 따른다
-- VLA, WAM, 두 계열의 quantization, 비교 연구, fault tolerance, safe control, WAM의 바탕이 되는 World Model 중 하나를 직접 다룬다. 기초 도구는 지도 안의 논문이 실제로 쓰는 경우만 넣는다
+- 아래 "주제별 범위"에 드는 내용을 직접 다룬다. 기초 도구는 지도 안의 논문이 실제로 쓰는 경우만 넣는다
 - 무엇을 바꿨고 무엇과 비교했는지 한 문장으로 쓸 수 있다
 - 이미 있는 논문과 역할이 겹치지 않는다. 겹치면 더 나은 쪽 하나만 남긴다
+
+### 주제별 범위
+
+| 주제 | 다루는 내용 |
+|---|---|
+| VLA와 WAM | VLA, WAM, WAM의 바탕이 되는 World Model, 비교 연구, 두 계열의 quantization, fault tolerance, safe control |
+| Quantization | PTQ, QAT, 1-bit, FP4 학습, diffusion, 평가와 scaling, World Model과 policy의 quantization, quantize한 network의 검증과 제어 |
+| MARL | value decomposition, policy gradient, self-play, benchmark, communication과 관측, partner 협력, World Model, LLM, 로봇, 안전 분야로 확장한 연구 |
+
+한 논문이 두 주제에 걸치면 양쪽에 넣을 수 있다. 이때 제목과 설명은 똑같이 쓴다.
 
 ### 저자 검증
 
@@ -18,7 +28,7 @@
 
 1. arXiv의 저자 목록이 PDF 첫 장과 일치하는지 보고 소속을 확인한다
 2. 제1저자, 교신저자, 프로젝트 책임자 중 한 명 이상을 논문 밖의 출처에서 확인한다. 소속 기관 페이지, 개인 홈페이지, OpenReview, Google Scholar, 공식 프로젝트 페이지나 코드 저장소를 쓴다
-3. 확인한 내용을 `data.js`의 `authors`에 적는다
+3. 확인한 내용을 `data/`의 `authors`에 적는다
 
 - 이전 논문이 적거나 처음 보는 저자라는 이유로 빼지 않는다
 - 저자나 소속이 출처마다 다르거나 논문 밖의 출처를 찾지 못하면 보류하고 `CHANGELOG.md`에 이유를 적는다
@@ -26,7 +36,7 @@
 
 ## 2. 선정 이유
 
-`data.js`의 `why`에 하나 이상 적는다.
+`data/`의 `why`에 하나 이상 적는다.
 
 | 값 | 기준 |
 |---|---|
@@ -55,19 +65,25 @@
 
 ## 4. 핵심 논문
 
-- VLA와 WAM의 기본 흐름만 대상으로 한다. 두 계열을 이해하는 데 필요한 리뷰, 공통 도구, World Model, 비교 연구를 포함한다
-- quantization, fault tolerance, safe control 논문은 핵심으로 올리지 않는다. 핵심은 일반적인 VLA와 WAM을 기준으로 한 구분이며 중요도를 뜻하지 않는다
+- 주제마다 기본 흐름만 대상으로 한다. 관심 트랙 논문은 핵심으로 올리지 않는다. 핵심은 기본 흐름을 따라가기 위한 구분이며 중요도를 뜻하지 않는다
+- VLA와 WAM의 핵심에는 두 계열을 이해하는 데 필요한 리뷰, 공통 도구, World Model, 비교 연구를 포함한다
 - 다음 논문을 이해하는 데 필요하고 같은 역할의 논문 중 가장 대표적인 것을 고른다
 - 새 논문은 추가한 달에 바로 핵심으로 올리지 않고 다음 달 이후에 검토한다
 - 이미 검증된 고전은 예외로 추가한 달에 바로 올릴 수 있다. 추가 시점에 나온 지 3년이 넘었고 `why`에 `foundation`이 있는 논문을 고전으로 본다
-- 전체 11편 안팎을 유지한다. 하나를 올리면 역할이 겹치는 논문을 내릴 수 있는지 함께 본다
+- 주제마다 11편 안팎을 유지한다. 하나를 올리면 역할이 겹치는 논문을 내릴 수 있는지 함께 본다
 
 ## 5. 관심 트랙
 
-quantization, fault tolerance, safe control은 이 지도가 집중해서 추적하는 주제다. 핵심 경로와 별개로 매달 꼼꼼히 확인한다.
+다음은 집중해서 추적하는 트랙이다. 핵심 경로와 별개로 매달 꼼꼼히 확인한다.
 
-- 트랙마다 따로 검색한다. 검색어를 바꿔 3번 이상 찾고 VLA와 WAM을 모두 확인한다
-- 추가 편수를 일반 논문과 나눠 센다. 트랙마다 한 달에 최대 5편까지 넣을 수 있다
+- VLA와 WAM: quantization, fault tolerance, safe control
+- Quantization: World Model과 policy, 검증과 제어, FP4 학습
+- MARL: communication과 관측, partner 협력, 부분관측 benchmark, 확장 연구
+
+트랙마다 이렇게 확인한다.
+
+- 트랙마다 따로 검색한다. 검색어를 바꿔 3번 이상 찾는다
+- 추가 편수에 상한을 두지 않는다. 기준을 충족하면 모두 넣고, 충족하는 논문이 없으면 넣지 않는다
 - 필수 조건과 저자 검증은 똑같이 적용한다. 대신 초록에서 멈추지 않고 본문의 실험 조건, 비교 대상, 한계까지 확인한 뒤 설명을 쓴다
 - 다른 트랙과 만나는 논문을 우선 살핀다. 예를 들면 quantization이 safety나 실패율에 주는 영향을 다룬 논문이다
 - 트랙의 시작 논문은 단계 설명(`note`)에 적고 더 나은 논문이 나오면 바꾼다
@@ -81,9 +97,10 @@ quantization, fault tolerance, safe control은 이 지도가 집중해서 추적
 
 ## 최초 세팅의 한계
 
-2026-12의 논문은 이 문서를 만들면서 함께 골랐고 2026-12-31에 이 기준으로 전체를 다시 확인했다.
+2026-12의 논문은 이 문서를 만들면서 함께 골랐다. 모든 논문의 ID, 제목, 저자 목록은 arXiv 기록과 대조했다.
 
-- 최초 세팅에서는 관심 트랙의 월 5편 제한을 적용하지 않았다. 2027-01부터 적용한다
-- 관심 트랙은 본문으로 확인했다. QAIL, QuantVLA, VLAQuantBench는 본문을 읽지 못해 초록과 프로젝트 페이지를 봤다
-- 관심 트랙이 아닌 논문의 설명은 대부분 초록을 기준으로 썼다
-- 저자를 논문 밖에서 확인하지 못한 논문 3편은 `authors`를 비워 두고 2027년 3월에 다시 찾는다. QuantWAMs(2607.28405), Right History(2611.37173), Detecting Is Not Choosing(2611.29553)이다
+- 본문으로 확인한 범위: VLA와 WAM의 관심 트랙, Quantization의 World Model과 policy, 검증과 제어, 최근 FP4 논문, MARL의 최근 communication, partner, benchmark, 안전, 로봇 논문. QAIL, QuantVLA, VLAQuantBench, Efficient QNN Verification, AHT from Human Demos, MA-JEPA, CHORUS는 초록만 봤다
+- 나머지 논문의 설명은 대부분 초록을 기준으로 썼다
+- 필수 조건대로라면 저자를 확인하지 못한 논문은 보류해야 하지만 최초 세팅에서는 넣고 `authors`를 비워 두었다. 2027년 3월에 다시 찾고, 그때도 확인하지 못한 최근 논문은 뺀다
+- 저자를 확인하지 못한 최근 논문: QuantWAMs(2607.28405), Right History(2611.37173), Detecting Is Not Choosing(2611.29553), Dithered World Models(2611.11780), FP4 and Rare Facts(2611.12832), SLIM(2605.21085)
+- `authors`가 빈 나머지 논문은 대부분 널리 알려진 논문이다. `node scripts/check.mjs`가 주제별 편수를 출력한다

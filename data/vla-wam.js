@@ -1,10 +1,10 @@
-// 매월 이 파일만 수정해요. 필드 설명과 규칙은 CLAUDE.md에 있어요.
-globalThis.DATA={
-updated:"2026-12-31",
-baseline:"2026-12",
+(globalThis.TOPICS??=[]).push({
+key:"vla-wam",name:"VLA와 WAM",heading:"VLA와 WAM 발전 흐름",
+updated:"2026-12-31",baseline:"2026-12",
 pathNote:"1번부터 11번까지 이어서 읽어요. VLA와 WAM의 기본 흐름이에요. quantization, fault tolerance, safe control은 트랙마다 따로 깊이 다뤄요.",
-lanes:["기초/리뷰","VLA","World Model","WAM","비교와 논쟁","Quantization","Fault tolerance","Safe control"],
-coreLanes:4,
+codeNote:["W, Q, F","World Model, quantization, fault tolerance 트랙이에요"],
+source:"관심 트랙은 주로 본문을, 나머지는 초록을 보고 설명을 썼어요.",
+lanes:["기초/리뷰","VLA","World Model","WAM","비교와 논쟁","Quantization","Fault tolerance","Safe control"],coreLanes:4,noCore:["Q","F","6"],tags:{"6":["필터","계획","학습","평가"],"Q":["VLA","WAM"],"F":["감지","고장","복구"]},
 stages:[
 {"key":"0","title":"지도 그리기","note":"용어와 분류부터 잡아요.","q":""},
 {"key":"1","title":"공통 도구","note":"VLA와 WAM이 함께 쓰는 부품을 익혀요.","q":"action chunk를 regression 대신 생성 모델로 뽑으면 무엇이 좋을까요?"},
@@ -49,7 +49,7 @@ papers:[
 {"id":"2603.22078","name":"Robustness Study","code":"4-4","lane":4,"core":0,"title":"Do World Action Models Generalize Better than VLAs? A Robustness Study","note":"시각과 언어를 교란한 조건에서 VLA와 WAM을 비교해요. WAM이 강한 편이지만 다양한 데이터로 학습한 π0.5도 일부 task에서 비슷해요.","added":"2026-12","why":["comparison"],"authors":{"lead":"Zhanguang Zhang, Yingxue Zhang","affil":"Huawei Technologies","source":"https://robot-robustness.github.io/RoboTwin2.0-Plus/"}},
 {"id":"2611.37173","name":"Right History","code":"4-5","lane":4,"core":0,"title":"Imagination Needs the Right History: World-Action Models versus VLAs for Long-Horizon Dexterous Bimanual Manipulation","note":"실제 로봇처럼 frame을 하나씩 받거나 latency까지 반영하면 WAM의 우위가 대부분 사라져요. 로봇을 움직이지 않은 offline 비교예요.","added":"2026-12","why":["comparison"]},
 {"id":"2612.41454","name":"WAM Beats VLA","code":"4-6","lane":4,"core":0,"title":"WAM Beats VLA on Most Tasks in a Controlled Comparison","note":"같은 action expert와 데이터로 비교하면 WAM이 114개 task 중 62개에서 앞서요. 학습에서 video supervision을 빼면 WAM이 VLA보다 뒤처져요.","added":"2026-12","why":["comparison"],"authors":{"lead":"Ying Wu, Weihao Yu","affil":"Peking University","source":"https://github.com/iPPLab/WAM-vs-VLA"}},
-{"id":"2210.17323","name":"GPTQ","code":"Q-1","lane":0,"core":0,"title":"GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers","note":"LLM을 다시 학습하지 않고 quantize하는 기본 도구예요.","added":"2026-12","why":["foundation"],"authors":{"lead":"Elias Frantar, Dan Alistarh","affil":"IST Austria","source":"https://github.com/IST-DASLab/gptq"}},
+{"id":"2210.17323","name":"GPTQ","code":"Q-1","lane":0,"core":0,"title":"GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers","note":"LLM을 다시 학습하지 않고 layer마다 이차 근사로 오차를 줄이며 3~4-bit로 quantize해요.","added":"2026-12","why":["foundation"],"authors":{"lead":"Elias Frantar, Dan Alistarh","affil":"IST Austria","source":"https://github.com/IST-DASLab/gptq"}},
 {"id":"2411.05007","name":"SVDQuant","code":"Q-2","lane":0,"core":0,"title":"SVDQuant: Absorbing Outliers by Low-Rank Components for 4-Bit Diffusion Models","note":"outlier를 16-bit low-rank branch로 흡수해서 diffusion 모델을 4-bit로 줄여요.","added":"2026-12","why":["foundation"],"authors":{"lead":"Muyang Li, Song Han","affil":"MIT","source":"https://github.com/mit-han-lab/nunchaku"}},
 {"id":"2412.01034","name":"QAIL","code":"Q-3","lane":-1,"core":0,"title":"Quantization-Aware Imitation-Learning for Resource-Efficient Robotic Control","note":"imitation learning의 fine-tuning에 quantization을 넣어요. 같은 연구진의 후속 논문 SQIL을 먼저 읽는 편이 좋아요.","tag":"VLA","added":"2026-12","why":["method"],"authors":{"lead":"Seongmin Park, Jungwook Choi","affil":"Hanyang University","source":"https://aiha-lab.github.io/SQIL/"}},
 {"id":"2505.15304","name":"SQIL","code":"Q-4","lane":5,"core":0,"title":"Saliency-Aware Quantized Imitation Learning for Efficient Robotic Control","note":"중요한 state의 loss에 가중치를 주는 quantization-aware training이에요. 실제 UR5에서 INT4 성공률이 77%로 원본 79%에 가까워요.","tag":"VLA","added":"2026-12","why":["method"],"authors":{"lead":"Seongmin Park, Jungwook Choi","affil":"Hanyang University","source":"https://aiha-lab.github.io/SQIL/"}},
@@ -176,4 +176,4 @@ edges:[
 {"from":"2310.16828","to":"2606.15594","rel":"latent MPC에 안전 제약을 더해요","direct":false},
 {"from":"2603.16666","to":"2611.34124","rel":"비교 대상이에요","direct":true},
 {"from":"2406.09246","to":"2606.00773","rel":"평가 대상이에요","direct":true}
-]};
+]});

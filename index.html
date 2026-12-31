@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VLA &amp; WAM 발전 흐름</title>
-<meta name="claude:search" content="Interactive paper map and reading roadmap for Vision-Language-Action models, World Action Models their world model roots, quantization and fault tolerance, in Korean. Papers sit on a vertical timeline in eight tracks with lineage arrows; each card links to arXiv, and a second view shows the core reading path. A second tab explains the papers stage by stage. Light and dark modes. Clean white, text-first look with borderless cards. Also a literature map, citation graph, study roadmap.">
+<title>관심 논문 트래킹 보드</title>
+<meta name="claude:search" content="Personal hub for tracking research papers by topic, in Korean. Home has topic buttons and an update log with expandable lists of the papers added; each topic (VLA and WAM, quantization, MARL) opens an interactive lineage map on a vertical timeline and a stage-by-stage reading guide with a core path and arXiv links. Light and dark modes, light green accent, borderless text-first cards. Also a literature map, citation graph, study roadmap, paper tracker.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-/* accent를 바꾸려면 --primary와 --on-primary만 고쳐요 */
-:root{color-scheme:light dark;--primary:light-dark(#d01d11,#ff7a6e);--on-primary:light-dark(#fff,#191f28);--bg:light-dark(#fff,#1b1718);--surface:light-dark(#f2f4f6,#262021);--card:light-dark(#fff,#362e2f);--core:light-dark(#fcebe8,#351a19);--ink:light-dark(#191f28,#f2f4f6);--mute:light-dark(#4e5968,#b0b8c1);--line:light-dark(#8b95a1,#8d8587)}
+/* accent: --primary는 채우는 색, --accent는 글자와 선에 쓰는 진한 색이에요 */
+:root{color-scheme:light dark;--primary:light-dark(#a3dc4f,#b4ea6a);--on-primary:#191f28;--accent:light-dark(#44750b,#b4ea6a);--bg:light-dark(#fff,#171a15);--surface:light-dark(#f2f4f6,#20251d);--card:light-dark(#fff,#323a2d);--core:light-dark(#edf8da,#24350f);--ink:light-dark(#191f28,#f2f4f6);--mute:light-dark(#4e5968,#b0b8c1);--line:light-dark(#8b95a1,#868d81)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -14,8 +14,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Pretendar
 .w{max-width:1480px;margin:auto;padding-left:max(16px,2.5vw,env(safe-area-inset-left));padding-right:max(16px,2.5vw,env(safe-area-inset-right))}
 h1{font-size:32px;line-height:1.3;letter-spacing:-.02em;margin:0 0 8px}h2{font-size:26px;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}h3{font-size:22px;line-height:1.4;margin:0 0 4px}
 p{margin:0;max-width:44em}a{color:inherit}.lead{font-size:17px;color:var(--mute)}
-:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.new{color:var(--primary);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.new{color:var(--accent);font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>try{const m=localStorage.getItem("mode");if(/^(light|dark)$/.test(m))document.documentElement.dataset.mode=m}catch{}</script></head><body>
 <style>
@@ -50,25 +50,32 @@ header{background:var(--surface);padding-top:calc(28px + env(safe-area-inset-top
 .dim .n.on{background:var(--ink);color:var(--bg)}.dim .n.cur{background:var(--primary);color:var(--on-primary)}
 .dim .n.on small,.dim .n.on .new{color:inherit}.dim .n.cur .k{background:var(--on-primary);color:var(--primary)}
 path.e{fill:none;stroke:var(--line);stroke-width:1.5}path.d{stroke-dasharray:4 4}
-.dim path.e{opacity:.12}.dim path.e.on{opacity:1;stroke:var(--primary);stroke-width:2.5}
+.dim path.e{opacity:.12}.dim path.e.on{opacity:1;stroke:var(--accent);stroke-width:2.5}
 .lg{list-style:none;margin:0;padding:8px 0 12px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;line-height:1.55;color:var(--mute)}.lg li{display:flex;align-items:center;gap:8px}
-.lg i{flex:none;width:20px;height:20px;border-radius:8px;background:var(--core)}.lg svg{flex:none;width:36px;height:10px}.lg b{white-space:nowrap;color:var(--ink);font-size:13px;font-weight:600}.lg .new{color:var(--primary);font-weight:700}
+.lg i{flex:none;width:20px;height:20px;border-radius:8px;background:var(--core)}.lg svg{flex:none;width:36px;height:10px}.lg b{white-space:nowrap;color:var(--ink);font-size:13px;font-weight:600}.lg .new{color:var(--accent);font-weight:700}
+.crumb{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--mute);text-decoration:none}.crumb:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.go{display:flex;flex-wrap:wrap;gap:12px;padding-block:16px 40px}.go a{flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:0 24px;border-radius:16px;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:20px;text-decoration:none}.go a:hover{text-decoration:underline;text-underline-offset:4px}.go svg,.up summary svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}
+.up{list-style:none;margin:0;padding:0;display:grid;gap:12px}.up>li{background:var(--surface);border-radius:16px;padding:20px}.up p{margin-top:4px;font-size:17px}.up .meta b{color:var(--ink)}
+.up summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer;list-style:none}.up summary::-webkit-details-marker{display:none}.up details[open] summary svg{transform:rotate(180deg)}
+.up h4{font-size:15px;margin:12px 0 0}.up ul{list-style:none;margin:0;padding:0;columns:3 280px;column-gap:32px}.up ul li{padding-block:6px;break-inside:avoid;font-size:14px;line-height:1.5}.up ul a{font-weight:600}.up ul span{color:var(--mute);margin-right:8px}
+#more{font-family:inherit;font-weight:600;font-size:15px;height:52px;padding:0 24px;margin-top:16px;border:0;border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
 @media(max-width:700px){.bar{position:static}#info{flex-basis:100%;min-height:0}}
 </style>
-<header><div class="w top"><div><h1>VLA &amp; WAM 발전 흐름</h1>
-<p class="lead">논문 <span id="cnt"></span>편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.</p></div><button id="mode" type="button">라이트 모드로 보기</button></div>
-<div class="w"><div class="tabs" role="tablist" aria-label="보기 선택"><button id="t-map" role="tab" aria-controls="p-map">지도 보기</button><button id="t-papers" role="tab" aria-controls="p-papers">설명 보기</button></div></div></header>
+<header><div class="w top"><div><a class="crumb" id="home" href="#/" hidden>홈으로</a><h1 id="h1">관심 논문 트래킹 보드</h1>
+<p class="lead" id="lead"></p></div><button id="mode" type="button">라이트 모드로 보기</button></div>
+<div class="w" id="tabs"><div class="tabs" role="tablist" aria-label="보기 선택"><button id="t-map" role="tab" aria-controls="p-map">지도 보기</button><button id="t-papers" role="tab" aria-controls="p-papers">설명 보기</button></div></div></header>
 <main>
-<div id="p-map" role="tabpanel" aria-labelledby="t-map">
+<div class="w" id="p-home"><nav class="go" id="go" aria-label="주제 선택"></nav><h2>최근 업데이트</h2><ul class="up" id="up"></ul><button id="more" type="button">지난 업데이트 더 보기</button></div>
+<div id="p-map" role="tabpanel" aria-labelledby="t-map" hidden>
 <div class="bar"><div class="w"><div class="seg" role="group" aria-label="그래프 보기"><button id="m0" aria-pressed="true">기술 계보 보기</button><button id="m1" aria-pressed="false">핵심 경로 보기</button></div>
 <div id="info" aria-live="polite"></div><div class="mv" id="mv" role="group" aria-label="지도 좌우 이동"><button id="ml" type="button" aria-label="왼쪽 트랙 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17"/></svg></button><button id="mr" type="button" aria-label="오른쪽 트랙 보기"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17"/></svg></button></div></div></div>
 <div class="w"><ul class="lg" aria-label="그래프 읽는 법">
 <li><svg viewBox="0 0 36 10" aria-hidden="true"><path class="e" d="M0 5H29"/><path d="M28 1L36 5L28 9z" fill="var(--line)"/></svg>앞 논문을 직접 쓰거나 비교했어요</li>
 <li><svg viewBox="0 0 36 10" aria-hidden="true"><path class="e d" d="M0 5H29"/><path d="M28 1L36 5L28 9z" fill="var(--line)"/></svg>흐름을 해석해서 이었어요</li>
 <li><span class="k">핵심 1</span>핵심 경로에서 읽는 순서예요</li>
-<li><i></i>핵심 주제예요. 나머지 열은 비교 연구와 관심 트랙이에요</li>
+<li><i></i>기본 흐름이에요. 나머지 열은 비교, 응용, 관심 트랙이에요</li>
 <li><b>2-1</b>단계와 순번이에요</li>
-<li><b>W, Q, F</b>World Model, quantization, fault tolerance 트랙이에요</li>
+<li id="lgc"></li>
 <li id="lgn" hidden><b class="new">NEW</b>이번 달에 추가했어요</li>
 <li><b>↓</b>아래로 갈수록 최신이에요 (arXiv 연월 기준)</li></ul>
 <div class="scroll" tabindex="0" role="region" aria-label="논문 계보 그래프"><div id="board"></div></div>
@@ -91,10 +98,16 @@ footer small{font-size:12px;line-height:1.5;color:var(--mute);flex-basis:100%}
 </style>
 <section class="w" id="p-papers" role="tabpanel" aria-labelledby="t-papers" style="padding-top:32px" hidden><h2>핵심 논문만 읽어도 흐름이 이어져요</h2><p class="lead">단계마다 질문에 답해 보고 다음으로 넘어가요.</p><div class="pick" id="pick" role="group" aria-label="단계 선택"></div><div id="stages"></div></section>
 </main>
-<footer><div class="w"><div><b>VLA &amp; WAM 발전 흐름</b><br><span id="upd"></span>에 업데이트했어요</div><a href="https://github.com/MintCat98/VLA-and-WAM-trends" target="_blank" rel="noopener">GitHub에서 데이터 보기</a><small>논문을 고른 기준과 점선 관계는 편집자의 해석이에요. 관심 트랙은 주로 본문을, 나머지는 초록을 보고 설명을 썼어요. 인용하기 전에 원문을 확인해요.</small></div></footer>
-<script src="data.js"></script>
+<footer><div class="w"><div><b>관심 논문 트래킹 보드</b><br><span id="upd"></span>에 업데이트했어요</div><a href="https://github.com/MintCat98/research-interest-tracking-board" target="_blank" rel="noopener">GitHub에서 데이터 보기</a><small>논문을 고른 기준과 점선 관계는 편집자의 해석이에요. <span id="src"></span> 인용하기 전에 원문을 확인해요.</small></div></footer>
+<script src="data/vla-wam.js"></script><script src="data/quantization.js"></script><script src="data/marl.js"></script><script src="data/updates.js"></script>
 <script>{
-const D=globalThis.DATA,N=D.papers.map(p=>[p.id,p.name,p.code,p.lane,p.core,p.title,p.note,p.tag,p.added]),E=D.edges.map(e=>[e.from,e.to,e.rel,e.direct]);
+const T=globalThis.TOPICS,U=globalThis.UPDATES,$=i=>document.getElementById(i);
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const sn=s=>(/\d/.test(s.key)?s.key+'단계. ':'')+s.title;
+let ro=null;
+// 주제 하나의 지도와 설명을 그려요. 주제를 바꿀 때마다 다시 불러요
+function mount(D){
+const N=D.papers.map(p=>[p.id,p.name,p.code,p.lane,p.core,p.title,p.note,p.tag,p.added]),E=D.edges.map(e=>[e.from,e.to,e.rel,e.direct]);
 const L=D.lanes,S=D.stages;
 // 구간: 2024년까지 연 단위, 2025년 반기, 2026년부터 분기
 const pk=id=>{const y=+id.slice(0,2),m=+id.slice(2,4);return y<25?[y,0]:y==25?[y,m<7?1:2]:[y,Math.ceil(m/3)]};
@@ -102,12 +115,12 @@ const PK=[...new Map(N.filter(n=>n[3]>=0).map(n=>{const k=pk(n[0]);return[k[0]*1
 const P=PK.map(([,[y,k]])=>['20'+y,y<25?'':y==25?['','상반기','하반기'][k]:k+'분기']);
 const per=id=>{const k=pk(id);return PK.findIndex(x=>x[0]==k[0]*10+k[1])};
 const isNew=n=>n[8]!=D.baseline&&n[8]==D.updated.slice(0,7);
-const M=Object.fromEntries(N.map(n=>[n[0],n])),$=i=>document.getElementById(i),B=$('board'),G=N.filter(n=>n[3]>=0).sort((a,b)=>a[0]<b[0]?-1:1);
+const M=Object.fromEntries(N.map(n=>[n[0],n])),B=$('board'),G=N.filter(n=>n[3]>=0).sort((a,b)=>a[0]<b[0]?-1:1);
 const ym=id=>'20'+id.slice(0,2)+'.'+id.slice(2,4);
 const url=n=>`href="https://arxiv.org/abs/${n[0]}" target="_blank" rel="noopener"`,nw=n=>isNew(n)?'<b class="new">NEW</b>':'';
 $('stages').innerHTML=S.map(s=>{const a=N.filter(n=>n[2].split('-')[0]==s.key),c=a.filter(n=>n[4]),o=a.filter(n=>!n[4]);
- return`<div data-s="${s.key}" class="st ${a.length>6?'wide':'side'}"><div><h3>${/\d/.test(s.key)?s.key+'단계. ':''}${s.title}</h3><p>${s.note}</p>${s.q?`<p class="q">${s.q}</p>`:''}</div><div>${c.length?`<div class="cs">${c.map(n=>`<article class="c"><div class="meta"><span class="k">핵심 ${n[4]}</span><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><h4><a ${url(n)}>${n[5]}</a></h4><p>${n[6]}</p></article>`).join('')}</div>`:''}<ul>${o.map(n=>`<li><div class="meta"><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><a ${url(n)}>${n[5]}</a><p>${n[6]}</p></li>`).join('')}</ul></div></div>`}).join('');
-$('cnt').textContent=N.length;$('lgn').hidden=!N.some(isNew);$('upd').textContent=D.updated;let h=`<div class="yc" style="grid-row:1/${P.length+2}"></div>`;B.style.setProperty('--n',L.length);
+ return`<div data-s="${s.key}" class="st ${a.length>6?'wide':'side'}"><div><h3>${sn(s)}</h3><p>${s.note}</p>${s.q?`<p class="q">${s.q}</p>`:''}</div><div>${c.length?`<div class="cs">${c.map(n=>`<article class="c"><div class="meta"><span class="k">핵심 ${n[4]}</span><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><h4><a ${url(n)}>${n[5]}</a></h4><p>${n[6]}</p></article>`).join('')}</div>`:''}<ul>${o.map(n=>`<li><div class="meta"><span>${n[2]}</span><span>${ym(n[0])}</span>${nw(n)}</div><a ${url(n)}>${n[5]}</a><p>${n[6]}</p></li>`).join('')}</ul></div></div>`}).join('');
+$('lgn').hidden=!N.some(isNew);$('lgc').innerHTML=`<b>${D.codeNote[0]}</b>${D.codeNote[1]}`;let h=`<div class="yc" style="grid-row:1/${P.length+2}"></div>`;B.style.setProperty('--n',L.length);
 L.forEach((l,i)=>h+=`<div class="band${i<D.coreLanes?' core':''}" style="grid-column:${i+2};grid-row:1/${P.length+2}"></div><div class="lh" style="grid-column:${i+2};grid-row:1">${l}</div>`);
 P.forEach((p,r)=>{h+=`<div class="per" style="grid-column:1;grid-row:${r+2}">${p[0]}<small>${p[1]}</small></div>`;
  L.forEach((_,i)=>h+=`<div class="cell" style="grid-column:${i+2};grid-row:${r+2}">${G.filter(n=>n[3]==i&&per(n[0])==r).map(n=>`<a class="n${n[4]?' core':''}" id="n${n[0]}" data-i="${n[0]}" ${url(n)}><small><span>${n[2]}${n[7]?' '+n[7]:''}</span>${nw(n)}${n[4]?`<span class="k">핵심 ${n[4]}</span>`:''}</small>${n[1]}</a>`).join('')}</div>`)});
@@ -142,25 +155,41 @@ function show(id){const n=M[id];
  for(const x of svg.querySelectorAll('.e')){const y=x.dataset.a==id||x.dataset.b==id;x.classList.toggle('on',y);if(y){on.add(x.dataset.a);on.add(x.dataset.b)}}
  for(const x of B.querySelectorAll('.n')){x.classList.toggle('on',on.has(x.dataset.i));x.classList.toggle('cur',x.dataset.i==id)}}
 for(const x of B.querySelectorAll('.n')){x.addEventListener('mouseenter',()=>show(x.dataset.i));x.addEventListener('focus',()=>show(x.dataset.i));x.addEventListener('mouseleave',base);x.addEventListener('blur',base)}
-[0,1].forEach(k=>$('m'+k).addEventListener('click',()=>{mode=k;[0,1].forEach(j=>$('m'+j).setAttribute('aria-pressed',j==k));draw();base()}));
+[0,1].forEach(k=>$('m'+k).onclick=()=>{mode=k;[0,1].forEach(j=>$('m'+j).setAttribute('aria-pressed',j==k));draw();base()});[0,1].forEach(j=>$('m'+j).setAttribute('aria-pressed',j==0));
+// 설명 탭은 한 단계씩 보여주고 '전체'를 고르면 모두 펼쳐요
+const pick=k=>{for(const x of document.querySelectorAll('.st'))x.hidden=k!='all'&&x.dataset.s!=k;for(const x of $('pick').children)x.setAttribute('aria-pressed',x.dataset.k==k)};
+$('pick').innerHTML=S.map(s=>`<button type="button" data-k="${s.key}">${sn(s)}</button>`).join('')+'<button type="button" data-k="all">전체</button>';
+for(const x of $('pick').children)x.addEventListener('click',()=>pick(x.dataset.k));pick(S[0].key);
+// 지도가 화면보다 넓을 때만 좌우 버튼을 보여주고, 두 트랙씩 움직여요
+const sc=B.parentElement,edge=()=>{const m=sc.scrollWidth-sc.clientWidth;$('mv').hidden=m<2;$('ml').disabled=sc.scrollLeft<2;$('mr').disabled=sc.scrollLeft>m-2};
+const move=d=>{const c=[...B.querySelectorAll('.lh')],w=c[1].offsetLeft-c[0].offsetLeft;sc.scrollTo({left:Math.round(sc.scrollLeft/w+d*Math.min(2,Math.max(1,Math.floor(sc.clientWidth/w)-1)))*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('ml').onclick=()=>move(-1);$('mr').onclick=()=>move(1);sc.onscroll=edge;sc.scrollLeft=0;
+ro?.disconnect();ro=new ResizeObserver(()=>{draw();edge()});ro.observe(B);ro.observe(sc);draw();base();document.fonts?.ready.then(draw);
+}
 // 직접 고른 모드가 기기 설정과 같아지면 저장값을 지워 다시 기기 설정을 따라가요
 const rt=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),sys=()=>rt.dataset.theme||(mq.matches?'dark':'light'),cur=()=>rt.dataset.mode||sys();
 const label=()=>$('mode').textContent=cur()=='dark'?'라이트 모드로 보기':'다크 모드로 보기';
 $('mode').addEventListener('click',()=>{const m=cur()=='dark'?'light':'dark';if(m==sys())delete rt.dataset.mode;else rt.dataset.mode=m;
  try{rt.dataset.mode?localStorage.setItem('mode',m):localStorage.removeItem('mode')}catch{}label()});
 mq.addEventListener('change',label);const mo=new MutationObserver(label);mo.observe(rt,{attributes:true,attributeFilter:['data-theme']});label();
-// 설명 탭은 한 단계씩 보여주고 '전체'를 고르면 모두 펼쳐요
-const pick=k=>{for(const x of document.querySelectorAll('.st'))x.hidden=k!='all'&&x.dataset.s!=k;for(const x of $('pick').children)x.setAttribute('aria-pressed',x.dataset.k==k)};
-$('pick').innerHTML=S.map(s=>`<button type="button" data-k="${s.key}">${/\d/.test(s.key)?s.key+'단계. ':''}${s.title}</button>`).join('')+'<button type="button" data-k="all">전체</button>';
-for(const x of $('pick').children)x.addEventListener('click',()=>pick(x.dataset.k));pick(S[0].key);
-// 탭은 주소의 #map, #papers를 따라가요
-const TB=['map','papers'],tab=()=>{const c=TB.includes(location.hash.slice(1))?location.hash.slice(1):'map';for(const t of TB){$('p-'+t).hidden=t!=c;$('t-'+t).setAttribute('aria-selected',t==c);$('t-'+t).tabIndex=t==c?0:-1}};
-const go=t=>{location.hash=t;tab();scrollTo(0,0)};
+// 홈: 업데이트를 최신순으로 5개씩 펼치고, 토글을 열면 추가한 논문을 단계별로 보여줘요
+const chev='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7L10 14L17 7"/></svg>',byKey=Object.fromEntries(T.map(t=>[t.key,t]));
+$('go').innerHTML=T.map(t=>`<a href="#/${t.key}/map">${t.name}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17"/></svg></a>`).join('');
+const log=[...U].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+const item=u=>{const t=byKey[u.topic],ps=t.papers.filter(p=>u.papers.includes(p.id));
+ return`<li><div class="meta"><b>${t.name}</b><span>${u.date}</span></div><p>${u.text}</p>${ps.length?`<details><summary>추가한 논문 ${ps.length}편 보기${chev}</summary>${t.stages.map(s=>{const a=ps.filter(p=>p.code.split('-')[0]==s.key);return a.length?`<h4>${sn(s)}</h4><ul>${a.map(p=>`<li><span>${p.code}</span><a href="https://arxiv.org/abs/${p.id}" target="_blank" rel="noopener" title="${esc(p.title).replace(/"/g,'&quot;')}">${esc(p.name||p.title)}</a></li>`).join('')}</ul>`:''}).join('')}</details>`:''}</li>`};
+let shown=0;const more=()=>{$('up').insertAdjacentHTML('beforeend',log.slice(shown,shown+5).map(item).join(''));shown+=5;$('more').hidden=shown>=log.length};
+$('more').addEventListener('click',more);more();
+// 주소: #/ 는 홈, #/주제/map 과 #/주제/papers 는 주제 페이지예요. 예전 주소 #map, #papers 는 VLA와 WAM으로 보내요
+const TB=['map','papers'];let now='';
+const route=()=>{const h=location.hash.replace(/^#\/?/,''),[k,v]=TB.includes(h)?['vla-wam',h]:h.split('/'),D=byKey[k],c=TB.includes(v)?v:'map';
+ $('p-home').hidden=!!D;$('home').hidden=$('tabs').hidden=!D;
+ for(const t of TB){$('p-'+t).hidden=!D||t!=c;$('t-'+t).setAttribute('aria-selected',t==c);$('t-'+t).tabIndex=t==c?0:-1}
+ $('h1').textContent=D?D.heading:'관심 논문 트래킹 보드';document.title=D?`${D.heading} | 관심 논문 트래킹 보드`:'관심 논문 트래킹 보드';
+ $('lead').textContent=D?`논문 ${D.papers.length}편을 시간과 계보로 이었어요. 카드를 누르면 arXiv에서 원문이 열려요.`:'주제를 고르면 논문이 이어지는 흐름과 읽는 순서를 볼 수 있어요.';
+ $('upd').textContent=D?D.updated:log[0].date;$('src').textContent=D?D.source:'';
+ if(D&&now!=k){now=k;mount(D)}};
+const go=t=>{location.hash=`#/${now}/${t}`};
 TB.forEach((t,i)=>{$('t-'+t).addEventListener('click',()=>go(t));$('t-'+t).addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){const n=TB[1-i];go(n);$('t-'+n).focus()}})});
-addEventListener('hashchange',tab);tab();
-// 지도가 화면보다 넓을 때만 좌우 버튼을 보여주고, 두 트랙씩 움직여요
-const sc=B.parentElement,edge=()=>{const m=sc.scrollWidth-sc.clientWidth;$('mv').hidden=m<2;$('ml').disabled=sc.scrollLeft<2;$('mr').disabled=sc.scrollLeft>m-2};
-const move=d=>{const c=[...B.querySelectorAll('.lh')],w=c[1].offsetLeft-c[0].offsetLeft;sc.scrollTo({left:Math.round(sc.scrollLeft/w+d*Math.min(2,Math.max(1,Math.floor(sc.clientWidth/w)-1)))*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('ml').addEventListener('click',()=>move(-1));$('mr').addEventListener('click',()=>move(1));sc.addEventListener('scroll',edge,{passive:true});
-const ro=new ResizeObserver(()=>{draw();edge()});ro.observe(B);ro.observe(sc);draw();base();document.fonts?.ready.then(draw);
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
 }</script></body></html>
