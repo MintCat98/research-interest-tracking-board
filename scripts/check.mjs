@@ -1,0 +1,30 @@
+// data.js를 검증하고 README의 논문 목록을 다시 만듭니다. 실행: node scripts/check.mjs
+import fs from 'node:fs';
+import vm from 'node:vm';
+const root = new URL('../', import.meta.url);
+const ctx = {}; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL('data.js', root), 'utf8'), ctx);
+const D = ctx.DATA, err = [], ids = new Set(), codes = new Set(), keys = new Set(D.stages.map(s => s.key));
+if (!/^\d{4}-\d{2}-\d{2}$/.test(D.updated)) err.push('updated 형식 오류');
+for (const p of D.papers) {
+  if (!/^\d{4}\.\d{5}$/.test(p.id)) err.push(`arXiv ID 형식 오류: ${p.id}`);
+  if (ids.has(p.id)) err.push(`ID 중복: ${p.id}`); ids.add(p.id);
+  if (codes.has(p.code)) err.push(`번호 중복: ${p.code}`); codes.add(p.code);
+  if (!keys.has(p.code.split('-')[0])) err.push(`없는 단계: ${p.code}`);
+  if (!(p.lane >= -1 && p.lane < D.lanes.length)) err.push(`없는 lane: ${p.id}`);
+  if (p.lane >= 0 && !p.name) err.push(`카드 이름 없음: ${p.id}`);
+  if (!p.title || !p.note || !/^\d{4}-\d{2}$/.test(p.added)) err.push(`필드 누락: ${p.id}`);
+  if (/[<>]/.test(p.title + p.name + p.note)) err.push(`HTML 문자 포함: ${p.id}`);
+}
+const core = D.papers.filter(p => p.core).map(p => p.core).sort((a, b) => a - b);
+core.forEach((c, i) => { if (c !== i + 1) err.push(`핵심 순서가 연속이 아님: ${c}`); });
+const on = new Set(D.papers.filter(p => p.lane >= 0).map(p => p.id));
+for (const e of D.edges) if (!on.has(e.from) || !on.has(e.to) || !e.rel) err.push(`edge 오류: ${e.from} -> ${e.to}`);
+if (err.length) { console.error(err.join('\n')); process.exit(1); }
+const list = D.stages.map(s => `### ${s.key === 'Q' ? '' : s.key + '단계. '}${s.title}\n\n${s.note}\n\n` +
+  D.papers.filter(p => p.code.split('-')[0] === s.key).map(p =>
+    `- ${p.core ? '⭐ ' : ''}\`${p.code}\` [${p.title}](https://arxiv.org/abs/${p.id}) (20${p.id.slice(0, 2)}.${p.id.slice(2, 4)}): ${p.note}`).join('\n')).join('\n\n');
+const f = new URL('README.md', root), md = fs.readFileSync(f, 'utf8');
+const out = md.replace(/<!-- LIST -->[\s\S]*<!-- \/LIST -->/, () => `<!-- LIST -->\n마지막 업데이트: ${D.updated}, 논문 ${D.papers.length}편 (⭐는 핵심 학습 경로)\n\n${list}\n<!-- /LIST -->`);
+fs.writeFileSync(f, out);
+console.log(`OK: 논문 ${D.papers.length}편, 관계 ${D.edges.length}개`);
