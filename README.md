@@ -87,7 +87,7 @@ action을 표현하는 방식이 token에서 연속값으로 넓어져요. actio
 
 ### Quantization 트랙
 
-tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 읽으면 좋아요. layer 출력 오차가 작아도 closed-loop 성공률은 왜 떨어질까요?
+tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 읽으면 좋아요. BitVLA, QVLA, VLAQuantBench, Q-WAM, LAQ 순서로 시작해요. layer 출력 오차가 작아도 closed-loop 성공률은 왜 떨어질까요?
 
 - `Q-1` [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323) (2022.10): LLM을 다시 학습하지 않고 quantize하는 기본 도구예요.
 - `Q-2` [SVDQuant: Absorbing Outliers by Low-Rank Components for 4-Bit Diffusion Models](https://arxiv.org/abs/2411.05007) (2024.11): outlier를 16-bit low-rank branch로 흡수해서 diffusion 모델을 4-bit로 줄여요.
@@ -109,7 +109,7 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 
 ### Fault tolerance 트랙
 
-실패 감지(F-1~F-4), 관절 고장 적응(F-5, F-6), 실패 복구(F-7, F-8)로 나눠 읽어요. 관절 고장과 작업 실패는 원인이 달라서 대응도 달라요. 실패를 일찍 감지해도 복구하지 못하는 상황은 언제일까요?
+실패 감지(F-1~F-4), 관절 고장 적응(F-5, F-6), 실패 복구(F-7, F-8)로 나눠 읽어요. 관절 고장과 작업 실패는 원인이 달라서 대응도 달라요. SAFE, RESCUE, CAPABLE, FLARE 순서로 시작해요. 실패를 일찍 감지해도 복구하지 못하는 상황은 언제일까요?
 
 - `F-1` [Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress](https://arxiv.org/abs/2410.04640) (2024.10): 실패를 불안정한 action과 진행 정체로 나누고 서로 다른 detector로 찾아요.
 - `F-2` [SAFE: Multitask Failure Detection for Vision-Language-Action Models](https://arxiv.org/abs/2506.09937) (2025.06): VLA 내부 feature로 실패 가능성을 예측하고 처음 보는 task에서도 실패를 찾아요.
@@ -131,7 +131,7 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 
 ### 6단계. Safe control 접점
 
-예측한 미래를 안전한 제어에 연결해요. safety filter에 넣을 미래 예측은 무엇을 맞혀야 할까요?
+예측한 미래를 안전한 제어에 연결해요. VLSA (AEGIS)와 Detecting Is Not Choosing부터 시작해요. safety filter에 넣을 미래 예측은 무엇을 맞혀야 할까요?
 
 - `6-1` [VLSA: VLA Models with Plug-and-Play Safety Constraint Layer](https://arxiv.org/abs/2512.11891) (2025.12): CBF 기반 safety layer를 기존 VLA에 붙여요.
 - `6-2` [SafeDojo: Safe Reinforcement Learning for VLA via Interactive World Model](https://arxiv.org/abs/2606.20698) (2026.06): world model 안에서 VLA를 safe RL로 학습해요.

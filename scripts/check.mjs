@@ -25,7 +25,7 @@ for (const p of D.papers) {
   if ((a || p.added !== D.baseline) && !(a?.lead && a?.affil && /^https:\/\//.test(a?.source) && !/^https:\/\/([\w-]+\.)?arxiv\.org\//.test(a.source))) err.push(`저자 검증 확인(CRITERIA.md): ${p.id}`);
   const age = (+p.added.slice(0, 4) - 2000 - +p.id.slice(0, 2)) * 12 + (+p.added.slice(5) - +p.id.slice(2, 4));
   const classic = age > 36 && p.why.includes('foundation');
-  if (p.core && ['Q', 'F', '6'].includes(p.code.split('-')[0])) err.push(`특수 트랙은 핵심으로 올릴 수 없음: ${p.id}`);
+  if (p.core && ['Q', 'F', '6'].includes(p.code.split('-')[0])) err.push(`관심 트랙은 핵심으로 올릴 수 없음: ${p.id}`);
   if (p.core && !classic && p.added === D.updated.slice(0, 7) && p.added !== D.baseline) err.push(`추가한 달에는 핵심으로 올릴 수 없음: ${p.id}`);
 }
 const core = D.papers.filter(p => p.core).map(p => p.core).sort((a, b) => a - b);

@@ -13,9 +13,9 @@
 
 1. `data.js`의 `updated` 이후에 나온 논문을 트랙별로 검색: VLA, WAM, World Model, VLA quantization, WAM quantization, VLA와 WAM 비교, fault tolerance(실패 감지, 관절 고장, 복구), safe control, 리뷰 논문
 2. 후보마다 arXiv 초록 페이지를 열어 ID, 제목, 제출일, 핵심 주장을 확인. 확인하지 못한 논문은 넣지 않음. 저자는 `CRITERIA.md`의 "저자 검증"에 따라 확인
-3. `CRITERIA.md`를 읽고 그 기준으로 선정. 한 달에 5~10편을 추가하고, 좋은 후보가 적으면 적게 추가
+3. `CRITERIA.md`를 읽고 그 기준으로 선정. 일반 논문은 한 달에 5~10편을 추가하고 관심 트랙(quantization, fault tolerance, safe control)은 `CRITERIA.md` 5번에 따라 트랙마다 따로 검색해 최대 5편씩 추가. 좋은 후보가 적으면 적게 추가
 4. `papers`와 `edges`를 추가하고 `updated`를 실행일로 변경
-5. `CHANGELOG.md`에 추가한 논문과 선정 이유, 제외한 후보와 이유, 이동, 정정 내용을 기록
+5. `CHANGELOG.md`에 추가한 논문과 선정 이유, 제외한 후보와 이유, 이동, 정정 내용을 기록. 관심 트랙은 새 논문이 없어도 검색 결과를 기록
 6. 아래 "push 전 윤문"을 마치고 `node scripts/check.mjs` 통과 확인
 7. `main`에 `update: YYYY-MM` 메시지로 commit하고 push. force push 금지
 

@@ -2,7 +2,7 @@
 globalThis.DATA={
 updated:"2026-12-31",
 baseline:"2026-12",
-pathNote:"1번부터 11번까지 이어서 읽어요. VLA와 WAM의 기본 흐름만 담았고 quantization 같은 트랙은 필요할 때 골라 읽어요.",
+pathNote:"1번부터 11번까지 이어서 읽어요. VLA와 WAM의 기본 흐름이에요. quantization, fault tolerance, safe control은 트랙마다 따로 깊이 다뤄요.",
 lanes:["기초와 리뷰","VLA","Quantization","World Model","WAM","비교와 논쟁","Fault tolerance","Safe control"],
 stages:[
 {"key":"0","title":"지도 그리기","note":"용어와 분류부터 잡아요.","q":""},
@@ -11,10 +11,10 @@ stages:[
 {"key":"W","title":"World Model 기초","note":"환경을 예측하는 모델로 계획하고 학습하는 방법을 익혀요. 3단계 WAM을 읽기 전에 보면 좋아요.","q":"미래를 pixel로 예측할 때와 latent로 예측할 때 무엇이 달라질까요?"},
 {"key":"3","title":"WAM 계보","note":"처음에는 video를 먼저 만들었고 이후에는 video와 action을 함께 만들어요.","q":"각 모델에서 action token은 미래 video token을 볼 수 있을까요?"},
 {"key":"4","title":"비교와 논쟁","note":"두 계열의 차이와 쟁점을 실험 결과로 확인해요.","q":"test time에 미래를 생성해야 하는 조건은 무엇일까요?"},
-{"key":"Q","title":"Quantization 트랙","note":"tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 읽으면 좋아요.","q":"layer 출력 오차가 작아도 closed-loop 성공률은 왜 떨어질까요?"},
-{"key":"F","title":"Fault tolerance 트랙","note":"실패 감지(F-1~F-4), 관절 고장 적응(F-5, F-6), 실패 복구(F-7, F-8)로 나눠 읽어요. 관절 고장과 작업 실패는 원인이 달라서 대응도 달라요.","q":"실패를 일찍 감지해도 복구하지 못하는 상황은 언제일까요?"},
+{"key":"Q","title":"Quantization 트랙","note":"tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 읽으면 좋아요. BitVLA, QVLA, VLAQuantBench, Q-WAM, LAQ 순서로 시작해요.","q":"layer 출력 오차가 작아도 closed-loop 성공률은 왜 떨어질까요?"},
+{"key":"F","title":"Fault tolerance 트랙","note":"실패 감지(F-1~F-4), 관절 고장 적응(F-5, F-6), 실패 복구(F-7, F-8)로 나눠 읽어요. 관절 고장과 작업 실패는 원인이 달라서 대응도 달라요. SAFE, RESCUE, CAPABLE, FLARE 순서로 시작해요.","q":"실패를 일찍 감지해도 복구하지 못하는 상황은 언제일까요?"},
 {"key":"5","title":"최신 WAM","note":"가장 최근의 흐름이에요. 새 논문이 계보에서 차지하는 위치가 분명해지면 3단계나 4단계로 옮겨요.","q":""},
-{"key":"6","title":"Safe control 접점","note":"예측한 미래를 안전한 제어에 연결해요.","q":"safety filter에 넣을 미래 예측은 무엇을 맞혀야 할까요?"}
+{"key":"6","title":"Safe control 접점","note":"예측한 미래를 안전한 제어에 연결해요. VLSA (AEGIS)와 Detecting Is Not Choosing부터 시작해요.","q":"safety filter에 넣을 미래 예측은 무엇을 맞혀야 할까요?"}
 ],
 papers:[
 {"id":"2607.00836","name":"WAM Tutorial","code":"0-1","lane":0,"core":1,"title":"From World Models to World Action Models: A Concise Tutorial for Robotics","note":"WAM을 네 가지 대표 paradigm으로 정리한 입문 tutorial이에요.","added":"2026-12","why":["survey"]},
