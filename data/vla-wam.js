@@ -15,7 +15,7 @@ stages:[
 {"key":"5","title":"최신 WAM","note":"가장 최근의 흐름이에요. 새 논문이 계보에서 차지하는 위치가 분명해지면 3단계나 4단계로 옮겨요.","q":""},
 {"key":"Q","title":"Quantization 트랙","note":"tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 읽으면 좋아요. BitVLA, QVLA, VLAQuantBench, LoopQ, Q-WAM, LAQ 순서로 시작해요.","q":"layer 출력 오차가 작아도 closed-loop 성공률은 왜 떨어질까요?"},
 {"key":"F","title":"Fault tolerance 트랙","note":"실패 감지(F-1~F-4), 관절 고장 적응(F-5, F-6), 실패 복구(F-7, F-8)로 나눠 읽어요. 관절 고장과 작업 실패는 원인이 달라서 대응도 달라요. SAFE, RESCUE, CAPABLE, FLARE 순서로 시작해요. quantize한 모델의 메모리 고장은 Q-20에서 다뤄요.","q":"실패를 일찍 감지해도 복구하지 못하는 상황은 언제일까요?"},
-{"key":"6","title":"Safe control 트랙","note":"필터는 실행 직전에 action을 고치고 계획은 안전한 궤적을 찾아요. 학습은 제약을 policy에 넣어요. VLSA (AEGIS), SafeVLA, Latent Safety Filter, WMPSF, Detecting Is Not Choosing 순서로 시작해요.","q":"안전을 보장한다는 주장은 어떤 가정 위에 서 있을까요?"}
+{"key":"6","title":"Safe control 트랙","note":"필터는 실행 직전에 action을 고치고 계획은 안전한 궤적을 찾아요. 학습은 제약을 policy에 넣어요. CBF 계열은 VLSA (AEGIS), Barrier Enhanced Flow Matching, CRISP 순서로, 나머지는 SafeVLA, Latent Safety Filter, WMPSF, Detecting Is Not Choosing 순서로 시작해요.","q":"안전을 보장한다는 주장은 어떤 가정 위에 서 있을까요?"}
 ],
 papers:[
 {"id":"2607.00836","name":"WAM Tutorial","code":"0-1","lane":0,"core":1,"title":"From World Models to World Action Models: A Concise Tutorial for Robotics","note":"WAM을 네 가지 대표 paradigm으로 정리한 입문 tutorial이에요.","added":"2026-12","why":["survey"],"authors":{"lead":"Wei Zhang","affil":"Southern University of Science and Technology","source":"https://github.com/clearlab-sustech/WorldModelSurvey"}},
@@ -101,7 +101,13 @@ papers:[
 {"id":"2612.06735","name":"WMPSF","code":"6-8","lane":7,"core":0,"title":"World Model Predictive Safety Filtering","note":"world model의 rollout을 predictive safety filter의 예측 모델로 써요. 실제 로봇의 실패율이 51.9%에서 25.9%로 줄지만 학습한 모델에서는 안전을 수학적으로 보장하지 못해요.","tag":"필터","added":"2026-12","why":["method"],"authors":{"lead":"Jaime Fernández Fisac","affil":"Princeton University","source":"https://saferobotics.princeton.edu/jaime"}},
 {"id":"2606.15594","name":"SLS²","code":"6-9","lane":7,"core":0,"title":"Pixels to Proofs: Probabilistically-Safe Latent World Model Control via Parallel Conformal Robust MPC","note":"latent world model 위에서 robust MPC로 안전한 궤적을 계획해요. calibration과 실행 조건이 같다는 가정에서 안전을 확률적으로 보장해요. robust planner는 실제 로봇에서 시험하지 않았어요.","tag":"계획","added":"2026-12","why":["method"],"authors":{"lead":"Glen Chou","affil":"Georgia Institute of Technology","source":"https://ece.gatech.edu/directory/glen-chou"}},
 {"id":"2611.34124","name":"WAtcher","code":"6-10","lane":7,"core":0,"title":"WAtcher: Watching Ahead for Safe Robotic Manipulation with Efficient World-Action Models","note":"WAM이 상상한 미래에서 action chunk의 위험을 점수로 매기고 위험하면 물러나요. 실제 로봇 성공률은 74.0%로 π0.5의 59.5%보다 높아요.","tag":"필터","added":"2026-12","why":["method"],"authors":{"lead":"Ziyu Shan, Ziwei Wang","affil":"Nanyang Technological University","source":"https://zyshan0929.github.io/WAtcher"}},
-{"id":"2606.00773","name":"SafeVLA-Bench","code":"6-11","lane":7,"core":0,"title":"SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models","note":"성공한 실행 안에 숨은 안전 위반을 재요. LIBERO에서 평균 성공률이 90%를 넘는 policy 15개도 실행의 18~28%가 안전하지 않았어요.","tag":"평가","added":"2026-12","why":["benchmark","comparison"],"authors":{"lead":"Fanxin Kong","affil":"University of Notre Dame","source":"https://cse.nd.edu/faculty/fanxin-kong/"}}
+{"id":"2606.00773","name":"SafeVLA-Bench","code":"6-11","lane":7,"core":0,"title":"SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models","note":"성공한 실행 안에 숨은 안전 위반을 재요. LIBERO에서 평균 성공률이 90%를 넘는 policy 15개도 실행의 18~28%가 안전하지 않았어요.","tag":"평가","added":"2026-12","why":["benchmark","comparison"],"authors":{"lead":"Fanxin Kong","affil":"University of Notre Dame","source":"https://cse.nd.edu/faculty/fanxin-kong/"}},
+{"id":"2606.00515","name":"PaCo-VLA","code":"6-12","lane":7,"core":0,"title":"PaCo-VLA: Passivity-Shielded Compliance Prior for Contact-Rich Vision-Language-Action Manipulation","note":"VLA의 출력을 그대로 실행하지 않고 제안으로만 받아요. 접촉할 때의 에너지는 passivity와 energy tank로 제한해요. 순간적인 힘까지 제한하지는 않아요.","tag":"필터","added":"2026-12","why":["method"],"authors":{"lead":"Tianrui Li","affil":"Southwest Jiaotong University","source":"https://faculty.swjtu.edu.cn/litianrui/en/index.htm"}},
+{"id":"2607.29569","name":"Barrier Enhanced Flow Matching","code":"6-13","lane":7,"core":0,"title":"Safe Vision Language Action Models via Barrier Enhanced Flow Matching","note":"denoising 과정에 CBF를 넣어 처음부터 안전한 action chunk를 만들어요. 로봇 팔 2종에서 안전 비율이 100%였지만 방법마다 20번 정도만 시험했어요.","tag":"필터","added":"2026-12","why":["method"]},
+{"id":"2609.11697","name":"ActSafeGuard","code":"6-14","lane":7,"core":0,"title":"ActSafeGuard: Differentiable and Training-Aligned Constraint Enforcement for Flow-Matching Policies","note":"미분 가능한 제약 layer를 flow matching에 넣고 함께 학습해요. 관절 위치와 속도 제한은 매 step 지키지만 장애물 충돌은 다루지 않아요. π0.5와 Fast-WAM에 써요.","tag":"학습","added":"2026-12","why":["method"],"authors":{"lead":"Jianming Ma, Yue Gao","affil":"Shanghai Jiao Tong University","source":"https://proceedings.mlr.press/v306/ma26ar.html"}},
+{"id":"2609.40007","name":"Multi-Link Safety Filter","code":"6-15","lane":7,"core":0,"title":"Multi-Link Safety Filtering for VLA Policies Around Moving Hazards","note":"gripper부터 forearm까지 CBF로 보호하고 움직이는 장애물을 추적해요. 충돌률이 65.6%에서 27.3%로 줄지만 움직이는 장애물에서는 안전을 증명하지 못해요.","tag":"필터","added":"2026-12","why":["method"],"authors":{"lead":"Vijay Raghunathan","affil":"Purdue University","source":"https://en.wikipedia.org/wiki/Vijay_Raghunathan"}},
+{"id":"2612.13380","name":"CRISP","code":"6-16","lane":7,"core":0,"title":"Beyond the Executed Prefix: Risk-Aware Full-Chunk Optimization for Robotic Manipulation","note":"아직 실행하지 않은 action까지 보고 위험을 줄인 뒤 첫 명령을 CBF로 걸러요. 움직이는 장애물에서 안전하게 완료한 비율이 CBF만 쓸 때의 51.7%에서 71.0%로 올라요. 장애물 위치를 안다고 가정해요.","tag":"필터","added":"2026-12","why":["method"],"authors":{"lead":"Zeyi Liu, Xiao He","affil":"Tsinghua University","source":"https://vlsa-aegis.github.io/"}},
+{"id":"2612.41052","name":"PhysBarrier-WM","code":"6-17","lane":7,"core":0,"title":"PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models","note":"4-bit rollout의 quantization 편향을 dither로 줄여요. 반올림 오차까지 여유로 잡은 CBF filter로 action을 고쳐요. 증명은 선형화한 모델에서만 성립하고 초록에 나온 결과는 모두 simulation이에요.","tag":"필터","added":"2026-12","why":["method"]}
 ],
 edges:[
 {"from":"2303.04137","to":"2410.24164","rel":"action을 생성 모델로 예측해요","direct":false},
@@ -175,5 +181,15 @@ edges:[
 {"from":"2502.00935","to":"2612.06735","rel":"value 대신 rollout으로 안전을 확인해요","direct":false},
 {"from":"2310.16828","to":"2606.15594","rel":"latent MPC에 안전 제약을 더해요","direct":false},
 {"from":"2603.16666","to":"2611.34124","rel":"비교 대상이에요","direct":true},
-{"from":"2406.09246","to":"2606.00773","rel":"평가 대상이에요","direct":true}
+{"from":"2406.09246","to":"2606.00773","rel":"평가 대상이에요","direct":true},
+{"from":"2512.11891","to":"2606.00515","rel":"충돌 대신 접촉할 때의 에너지를 제한해요","direct":false},
+{"from":"2410.24164","to":"2607.29569","rel":"기반 policy로 써요","direct":true},
+{"from":"2607.29569","to":"2612.03665","rel":"생성 과정에서 안전을 지키는 흐름을 이어가요","direct":false},
+{"from":"2504.16054","to":"2609.11697","rel":"기반 policy로 써요","direct":true},
+{"from":"2603.16666","to":"2609.11697","rel":"기반 policy로 써요","direct":true},
+{"from":"2512.11891","to":"2609.40007","rel":"보호 범위를 팔 전체로 넓히고 장애물을 추적해요","direct":false},
+{"from":"2504.16054","to":"2609.40007","rel":"기반 policy로 써요","direct":true},
+{"from":"2603.16666","to":"2612.13380","rel":"기반 policy로 써요","direct":true},
+{"from":"2512.11891","to":"2612.13380","rel":"다음 action만 보지 않고 chunk 전체를 살펴요","direct":false},
+{"from":"2511.18606","to":"2612.41052","rel":"world model과 CBF를 함께 써요","direct":false}
 ]});

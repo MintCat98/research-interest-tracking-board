@@ -102,5 +102,5 @@
 - 본문으로 확인한 범위: VLA와 WAM의 관심 트랙, Quantization의 World Model과 policy, guarantee와 mixed-precision의 주요 논문, 최근 FP4 논문, MARL의 최근 communication, partner, benchmark, 안전, 로봇 논문. QAIL, QuantVLA, VLAQuantBench, Efficient QNN Verification, AHT from Human Demos, MA-JEPA, CHORUS, How Many Bits, NN Replacement Review는 초록만 봤다
 - 나머지 논문의 설명은 대부분 초록을 기준으로 썼다
 - 필수 조건대로라면 저자를 확인하지 못한 논문은 보류해야 하지만 최초 세팅에서는 넣고 `authors`를 비워 두었다. 2027년 3월에 다시 찾고, 그때도 확인하지 못한 최근 논문은 뺀다
-- 저자를 확인하지 못한 최근 논문: QuantWAMs(2607.28405), Right History(2611.37173), Detecting Is Not Choosing(2611.29553), Dithered World Models(2611.11780), FP4 and Rare Facts(2611.12832), SLIM(2605.21085)
+- 저자를 확인하지 못한 최근 논문: QuantWAMs(2607.28405), Right History(2611.37173), Detecting Is Not Choosing(2611.29553), Dithered World Models(2611.11780), FP4 and Rare Facts(2611.12832), SLIM(2605.21085), PhysBarrier-WM(2612.41052), Barrier Enhanced Flow Matching(2607.29569)
 - `authors`가 빈 나머지 논문은 대부분 널리 알려진 논문이다. `node scripts/check.mjs`가 주제별 편수를 출력한다

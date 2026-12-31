@@ -1,6 +1,6 @@
 # VLA와 WAM 발전 흐름
 
-마지막 업데이트: 2026-12-31, 논문 84편 (⭐는 핵심 학습 경로)
+마지막 업데이트: 2026-12-31, 논문 90편 (⭐는 핵심 학습 경로)
 
 ## 0단계. 지도 그리기
 
@@ -122,7 +122,7 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 
 ## 6단계. Safe control 트랙
 
-필터는 실행 직전에 action을 고치고 계획은 안전한 궤적을 찾아요. 학습은 제약을 policy에 넣어요. VLSA (AEGIS), SafeVLA, Latent Safety Filter, WMPSF, Detecting Is Not Choosing 순서로 시작해요. 안전을 보장한다는 주장은 어떤 가정 위에 서 있을까요?
+필터는 실행 직전에 action을 고치고 계획은 안전한 궤적을 찾아요. 학습은 제약을 policy에 넣어요. CBF 계열은 VLSA (AEGIS), Barrier Enhanced Flow Matching, CRISP 순서로, 나머지는 SafeVLA, Latent Safety Filter, WMPSF, Detecting Is Not Choosing 순서로 시작해요. 안전을 보장한다는 주장은 어떤 가정 위에 서 있을까요?
 
 - `6-1` [VLSA: Vision-Language-Action Models with Plug-and-Play Safety Constraint Layer](https://arxiv.org/abs/2512.11891) (2025.12): CBF 기반 safety layer를 기존 VLA에 붙여요. 충돌 회피율이 18.7%에서 77.9%로 오르지만 end-effector만 보호하고 인식이 정확하다고 가정해요.
 - `6-2` [SafeDojo: Safe Reinforcement Learning for VLA via Interactive World Model](https://arxiv.org/abs/2606.20698) (2026.06): world model 안에서 VLA를 safe RL로 학습해요. Level I에서는 SafeVLA보다 8.25%p 앞서고 처음 보는 Level II에서는 비슷해요.
@@ -135,3 +135,9 @@ tag가 VLA인 논문은 2단계 다음에, WAM인 논문은 4단계 다음에 �
 - `6-9` [Pixels to Proofs: Probabilistically-Safe Latent World Model Control via Parallel Conformal Robust MPC](https://arxiv.org/abs/2606.15594) (2026.06): latent world model 위에서 robust MPC로 안전한 궤적을 계획해요. calibration과 실행 조건이 같다는 가정에서 안전을 확률적으로 보장해요. robust planner는 실제 로봇에서 시험하지 않았어요.
 - `6-10` [WAtcher: Watching Ahead for Safe Robotic Manipulation with Efficient World-Action Models](https://arxiv.org/abs/2611.34124) (2026.11): WAM이 상상한 미래에서 action chunk의 위험을 점수로 매기고 위험하면 물러나요. 실제 로봇 성공률은 74.0%로 π0.5의 59.5%보다 높아요.
 - `6-11` [SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models](https://arxiv.org/abs/2606.00773) (2026.06): 성공한 실행 안에 숨은 안전 위반을 재요. LIBERO에서 평균 성공률이 90%를 넘는 policy 15개도 실행의 18~28%가 안전하지 않았어요.
+- `6-12` [PaCo-VLA: Passivity-Shielded Compliance Prior for Contact-Rich Vision-Language-Action Manipulation](https://arxiv.org/abs/2606.00515) (2026.06): VLA의 출력을 그대로 실행하지 않고 제안으로만 받아요. 접촉할 때의 에너지는 passivity와 energy tank로 제한해요. 순간적인 힘까지 제한하지는 않아요.
+- `6-13` [Safe Vision Language Action Models via Barrier Enhanced Flow Matching](https://arxiv.org/abs/2607.29569) (2026.07): denoising 과정에 CBF를 넣어 처음부터 안전한 action chunk를 만들어요. 로봇 팔 2종에서 안전 비율이 100%였지만 방법마다 20번 정도만 시험했어요.
+- `6-14` [ActSafeGuard: Differentiable and Training-Aligned Constraint Enforcement for Flow-Matching Policies](https://arxiv.org/abs/2609.11697) (2026.09): 미분 가능한 제약 layer를 flow matching에 넣고 함께 학습해요. 관절 위치와 속도 제한은 매 step 지키지만 장애물 충돌은 다루지 않아요. π0.5와 Fast-WAM에 써요.
+- `6-15` [Multi-Link Safety Filtering for VLA Policies Around Moving Hazards](https://arxiv.org/abs/2609.40007) (2026.09): gripper부터 forearm까지 CBF로 보호하고 움직이는 장애물을 추적해요. 충돌률이 65.6%에서 27.3%로 줄지만 움직이는 장애물에서는 안전을 증명하지 못해요.
+- `6-16` [Beyond the Executed Prefix: Risk-Aware Full-Chunk Optimization for Robotic Manipulation](https://arxiv.org/abs/2612.13380) (2026.12): 아직 실행하지 않은 action까지 보고 위험을 줄인 뒤 첫 명령을 CBF로 걸러요. 움직이는 장애물에서 안전하게 완료한 비율이 CBF만 쓸 때의 51.7%에서 71.0%로 올라요. 장애물 위치를 안다고 가정해요.
+- `6-17` [PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models](https://arxiv.org/abs/2612.41052) (2026.12): 4-bit rollout의 quantization 편향을 dither로 줄여요. 반올림 오차까지 여유로 잡은 CBF filter로 action을 고쳐요. 증명은 선형화한 모델에서만 성립하고 초록에 나온 결과는 모두 simulation이에요.

@@ -107,7 +107,9 @@ papers:[
 {"id":"2511.07046","name":"Quantized Controllers on FPGA","code":"V-19","lane":8,"core":0,"title":"Learning Quantized Continuous Controllers for Integer Hardware","note":"연속 제어 policy를 QAT로 2~3-bit까지 줄여 FPGA에서 돌려요. 보상만으로 bit를 고르고 안전 보장은 하지 않아요.","tag":"제어","added":"2026-12","why":["method"],"authors":{"lead":"Fabian Kresse, Christoph H. Lampert","affil":"IST Austria","source":"https://proceedings.mlr.press/v331/kresse26a.html"}},
 {"id":"2602.22631","name":"TorchLean","code":"V-20","lane":8,"core":0,"title":"TorchLean: Formalizing Neural Networks in Lean","note":"network와 부동소수점 연산을 Lean으로 형식화하고 bound를 검사해요. 제어기 검증 한 번에 Python은 0.015초, 이 방법은 1,212초가 걸려요.","tag":"검증","added":"2026-12","why":["method","open"],"authors":{"lead":"Robert Joseph George, Anima Anandkumar","affil":"Caltech","source":"https://github.com/lean-dojo/TorchLean"}},
 {"id":"2603.13334","name":"Floating-Point Lipschitz Certificate","code":"V-21","lane":8,"core":0,"title":"Lipschitz-Based Robustness Certification Under Floating-Point Execution","note":"실수 연산으로 얻은 robustness 보장이 부동소수점 실행에서도 성립하는 조건을 증명해요. float32에서는 되지만 float16에서는 하나도 보장하지 못해요.","tag":"검증","added":"2026-12","why":["method"],"authors":{"lead":"Toby Murray","affil":"University of Melbourne","source":"https://zenodo.org/records/15204795"}},
-{"id":"2612.32695","name":"NN Replacement Review","code":"V-22","lane":8,"core":0,"title":"When Neural Networks Replace Controllers: A Review of Inherited Properties and Closed-Loop Guarantees","note":"기존 제어기를 신경망으로 바꿀 때 closed-loop 보장이 어디까지 이어지는지 정리한 리뷰예요.","tag":"제어","added":"2026-12","why":["survey"],"authors":{"lead":"Ramon Vilanova","affil":"Universitat Autònoma de Barcelona","source":"https://ugal.ro/files/doctorat/sustineri/2024/Prof._Ramon_Vilanova_Arbos_CV_1.pdf"}}
+{"id":"2612.32695","name":"NN Replacement Review","code":"V-22","lane":8,"core":0,"title":"When Neural Networks Replace Controllers: A Review of Inherited Properties and Closed-Loop Guarantees","note":"기존 제어기를 신경망으로 바꿀 때 closed-loop 보장이 어디까지 이어지는지 정리한 리뷰예요.","tag":"제어","added":"2026-12","why":["survey"],"authors":{"lead":"Ramon Vilanova","affil":"Universitat Autònoma de Barcelona","source":"https://ugal.ro/files/doctorat/sustineri/2024/Prof._Ramon_Vilanova_Arbos_CV_1.pdf"}},
+{"id":"1811.00866","name":"CROWN","code":"V-23","lane":8,"core":0,"title":"Efficient Neural Network Robustness Certification with General Activation Functions","note":"activation을 위아래에서 직선이나 이차식으로 감싸 출력의 범위를 빠르게 계산해요. auto_LiRPA의 바탕이 된 방법이에요.","tag":"bound","added":"2026-12","why":["foundation"],"authors":{"lead":"Huan Zhang, Cho-Jui Hsieh","affil":"UCLA","source":"https://github.com/Verified-Intelligence/auto_LiRPA"}},
+{"id":"2612.41052","name":"PhysBarrier-WM","code":"V-24","lane":8,"core":0,"title":"PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models","note":"4-bit rollout의 quantization 편향을 dither로 줄여요. 반올림 오차까지 여유로 잡은 CBF filter로 action을 고쳐요. 증명은 선형화한 모델에서만 성립하고 초록에 나온 결과는 모두 simulation이에요.","tag":"제어","added":"2026-12","why":["method"]}
 ],
 edges:[
 {"from":"1712.05877","to":"1906.04721","rel":"정수 연산용 quantization을 데이터 없이 해요","direct":false},
@@ -179,5 +181,9 @@ edges:[
 {"from":"2110.00675","to":"2507.13613","rel":"contraction에 확률 보장을 더해요","direct":false},
 {"from":"1906.04893","to":"2603.13334","rel":"Lipschitz 보장을 부동소수점까지 넓혀요","direct":false},
 {"from":"2404.07956","to":"2612.32695","rel":"제어기를 신경망으로 바꿀 때의 보장을 정리해요","direct":false},
-{"from":"1712.01048","to":"2309-aster","rel":"정확도 대신 오차 상한을 지키는 bit를 찾아요","direct":false}
+{"from":"1712.01048","to":"2309-aster","rel":"정확도 대신 오차 상한을 지키는 bit를 찾아요","direct":false},
+{"from":"1811.00866","to":"2002.12920","rel":"여러 network에 자동으로 쓸 수 있게 넓혀요","direct":true},
+{"from":"1811.00866","to":"2212.02781","rel":"한 network의 범위 대신 두 network의 차이를 계산해요","direct":false},
+{"from":"2611.11780","to":"2612.41052","rel":"dither에 CBF filter를 더해 안전까지 다뤄요","direct":false},
+{"from":"2507.22760","to":"2612.41052","rel":"유한 정밀도 오차를 CBF의 여유에 넣어요","direct":false}
 ]});

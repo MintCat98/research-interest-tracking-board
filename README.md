@@ -9,8 +9,8 @@
 <!-- LIST -->
 | 주제 | 논문 | 업데이트 |
 |---|---|---|
-| [VLA와 WAM](papers/vla-wam.md) | 84편 | 2026-12-31 |
-| [Quantization](papers/quantization.md) | 91편 | 2026-12-31 |
+| [VLA와 WAM](papers/vla-wam.md) | 90편 | 2026-12-31 |
+| [Quantization](papers/quantization.md) | 93편 | 2026-12-31 |
 | [MARL](papers/marl.md) | 51편 | 2026-12-31 |
 <!-- /LIST -->
 

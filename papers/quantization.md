@@ -1,6 +1,6 @@
 # Quantization 발전 흐름
 
-마지막 업데이트: 2026-12-31, 논문 91편 (⭐는 핵심 학습 경로)
+마지막 업데이트: 2026-12-31, 논문 93편 (⭐는 핵심 학습 경로)
 
 ## 0단계. 지도 그리기
 
@@ -137,3 +137,5 @@ quantize한 뒤에도 성립하는 보장을 다뤄요. Robust Error Bounds, QEB
 - `V-20` [TorchLean: Formalizing Neural Networks in Lean](https://arxiv.org/abs/2602.22631) (2026.02): network와 부동소수점 연산을 Lean으로 형식화하고 bound를 검사해요. 제어기 검증 한 번에 Python은 0.015초, 이 방법은 1,212초가 걸려요.
 - `V-21` [Lipschitz-Based Robustness Certification Under Floating-Point Execution](https://arxiv.org/abs/2603.13334) (2026.03): 실수 연산으로 얻은 robustness 보장이 부동소수점 실행에서도 성립하는 조건을 증명해요. float32에서는 되지만 float16에서는 하나도 보장하지 못해요.
 - `V-22` [When Neural Networks Replace Controllers: A Review of Inherited Properties and Closed-Loop Guarantees](https://arxiv.org/abs/2612.32695) (2026.12): 기존 제어기를 신경망으로 바꿀 때 closed-loop 보장이 어디까지 이어지는지 정리한 리뷰예요.
+- `V-23` [Efficient Neural Network Robustness Certification with General Activation Functions](https://arxiv.org/abs/1811.00866) (2018.11): activation을 위아래에서 직선이나 이차식으로 감싸 출력의 범위를 빠르게 계산해요. auto_LiRPA의 바탕이 된 방법이에요.
+- `V-24` [PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models](https://arxiv.org/abs/2612.41052) (2026.12): 4-bit rollout의 quantization 편향을 dither로 줄여요. 반올림 오차까지 여유로 잡은 CBF filter로 action을 고쳐요. 증명은 선형화한 모델에서만 성립하고 초록에 나온 결과는 모두 simulation이에요.

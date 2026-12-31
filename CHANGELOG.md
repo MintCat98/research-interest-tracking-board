@@ -12,7 +12,7 @@
 
 ### Quantization
 
-- 검증과 제어 트랙을 Guarantee 트랙으로 넓히고 17편 추가. 출력 오차의 상한(bound), 검증, 보장을 지키는 bit 배분, closed-loop 제어로 구분
+- 검증과 제어 트랙을 Guarantee 트랙으로 넓히고 19편 추가. 출력 오차의 상한(bound), 검증, 보장을 지키는 bit 배분, closed-loop 제어로 구분
 - Mixed-precision 트랙(M) 추가, 20편. 이론, 민감도, 탐색, 형식으로 구분. Mix-QVLA는 VLA와 WAM 지도에도 있음
 - arXiv에 없는 논문 3편을 DOI로 추가: How Many Bits, Aster, Nexus. 오차 상한에서 bit 배분을 구하는 연구의 출발점이라 포함. 선정 기준과 검증 스크립트도 함께 수정
 - 보류: How Many Bits Keep a Neural Network Controller Safe?(Viren Singh, 2026). 코드만 공개됐고 논문과 저자 소속을 확인할 수 없음. Guarantee 트랙의 주제와 거의 같아 매달 다시 확인
@@ -34,6 +34,9 @@
 
 ### VLA와 WAM
 
+- Safe control 6편 추가: PaCo-VLA, Barrier Enhanced Flow Matching, ActSafeGuard, Multi-Link Safety Filter, CRISP, PhysBarrier-WM. control theory로 VLA와 WAM의 안전을 다루는 흐름을 보강
+- 재검토: 앞서 제외한 Barrier Enhanced Flow Matching(2607.29569)을 추가. noise를 고치는 Noise-Space Corrector와 달리 denoising 과정에 CBF를 직접 넣음. 본문 대신 초록과 프로젝트 페이지로 확인
+- PhysBarrier-WM(2612.41052)은 quantization 지도에도 있음. 초록과 본문 일부만 확인했고 저자의 소속을 찾지 못함
 - 첫 버전: VLA, WAM, quantization, 비교 연구, safe control 논문 56편
 - 디자인 정리: Pretendard, 흰 배경과 surface 톤, 테두리 없는 카드, accent 하나로 통일하고 문구를 해요체로 변경
 - `DESIGN.md` 추가, 화면 문구 윤문, push 전 윤문 절차 추가
@@ -65,6 +68,5 @@
 - 처음 넣은 56편 가운데 53편의 저자를 논문 밖에서 확인. QuantWAMs, Right History, Detecting Is Not Choosing은 확인하지 못해 2027년 3월에 다시 확인
 - 보류: Where Low-Bit VLA Policies Fail(2612.35884). 본문을 열지 못했고 저자도 아직 확인하지 않음
 - 제외: LIBERO-Safety(2606.23686). 안전 평가 역할이 SafeVLA-Bench와 겹침
-- 제외: Barrier Enhanced Flow Matching(2607.29569). 생성 과정에서 안전을 지키는 역할이 Noise-Space Corrector와 겹치고 본문을 열지 못함
 - 검색 기록: CBF filter, safe RL, latent HJ reachability, MPC와 predictive filter, 안전 benchmark, quantization과 안전. quantization이 안전 보장에 주는 영향을 직접 다룬 논문은 찾지 못함
 - 지도의 열 순서를 기초/리뷰, VLA, World Model, WAM, 비교와 논쟁, Quantization, Fault tolerance, Safe control로 변경하고 핵심 주제 4개 열의 배경색을 구분. 설명 보기의 단계도 같은 순서로 정리
